@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Oracle Database models using FLEXT ecosystem patterns.
 
 This module provides Oracle-specific models extending flext-core patterns

@@ -20,5 +20,9 @@ class FlextDbOracleProtocolsBase:
 
         root: str
 
+    @runtime_checkable
+    class ConfigNamespace(FlextCliProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
 
 __all__: list[str] = ["FlextDbOracleProtocolsBase"]
