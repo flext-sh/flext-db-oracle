@@ -58,9 +58,11 @@ jobs:
           fetch-depth: 0
       - name: Pin flext-db-oracle at the tested commit
         working-directory: .
+        env:
+          TESTED_REF: ${{ github.sha }}
         run: |
           set -eu
-          git -C "flext-db-oracle" fetch --no-tags origin "${{ github.sha }}"
+          git -C "flext-db-oracle" fetch --no-tags origin "${TESTED_REF}"
           git -C "flext-db-oracle" checkout --detach FETCH_HEAD
       # An attached member builds from its workspace checkout, whose root lock
       # it installs, and runs its own verbs from its member directory.
@@ -81,7 +83,7 @@ jobs:
           -e GITHUB_TOKEN
           -w /workspace/flext-db-oracle
           ci-matrix-${{ matrix.distro }}
-          bash -ec 'make setup && make check CHECK_PHASE=primary && make check CHECK_PHASE=primary'
+          bash -ec 'make setup && make check CHECK_PHASE=primary'
   # End SECTION: distro-matrix
 
   # === SECTION: macos (managed) ===
@@ -105,16 +107,17 @@ jobs:
           fetch-depth: 0
       - name: Pin flext-db-oracle at the tested commit
         working-directory: .
+        env:
+          TESTED_REF: ${{ github.sha }}
         run: |
           set -eu
-          git -C "flext-db-oracle" fetch --no-tags origin "${{ github.sha }}"
+          git -C "flext-db-oracle" fetch --no-tags origin "${TESTED_REF}"
           git -C "flext-db-oracle" checkout --detach FETCH_HEAD
       # The ordered public acceptance steps (make.lifecycle_steps, ci
       # context): the matrix never keeps its own verb list.
       - name: Lifecycle acceptance
         run: |
           CI=Y make setup
-          CI=Y make check CHECK_PHASE=primary
           CI=Y make check CHECK_PHASE=primary
   # End SECTION: macos
 
@@ -139,9 +142,11 @@ jobs:
           fetch-depth: 0
       - name: Pin flext-db-oracle at the tested commit
         working-directory: .
+        env:
+          TESTED_REF: ${{ github.sha }}
         run: |
           set -eu
-          git -C "flext-db-oracle" fetch --no-tags origin "${{ github.sha }}"
+          git -C "flext-db-oracle" fetch --no-tags origin "${TESTED_REF}"
           git -C "flext-db-oracle" checkout --detach FETCH_HEAD
       # The ordered public acceptance steps (make.lifecycle_steps, ci
       # context): the matrix never keeps its own verb list.
@@ -149,6 +154,5 @@ jobs:
         shell: bash
         run: |
           CI=Y make setup
-          CI=Y make check CHECK_PHASE=primary
           CI=Y make check CHECK_PHASE=primary
 # End SECTION: windows
