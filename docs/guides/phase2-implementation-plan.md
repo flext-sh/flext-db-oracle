@@ -124,7 +124,7 @@ ______________________________________________________________________
 
 #### Implementation Approach
 
-```text
+```python
 # Current (BROKEN)
 self._formatters = SimpleNamespace(
     table=lambda data: data,  # PLACEHOLDER
@@ -133,8 +133,6 @@ self._formatters = SimpleNamespace(
 )
 
 # Target (FUNCTIONAL)
-from rich.table import Table
-from rich.progress import Progress
 
 self._formatters = FlextCliFormatters()
 # Actual Rich table, progress, status implementations
