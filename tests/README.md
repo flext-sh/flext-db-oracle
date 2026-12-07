@@ -328,7 +328,7 @@ assert validation_result.success
 
 Use mocks appropriately based on test layer:
 
-```text
+```python
 # Unit tests: Mock external dependencies
 @patch("flext_db_oracle.connection.create_engine")
 def test_connection_creation_with_mocked_database():

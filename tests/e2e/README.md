@@ -174,7 +174,7 @@ COMMIT;
 
 ### **Complete CLI Workflow Test**
 
-```text
+```python
 @pytest.mark.e2e
 def test_complete_cli_workflow():
     """Test complete CLI workflow from connection to query execution."""
@@ -188,7 +188,11 @@ def test_complete_cli_workflow():
     # Step 2: Execute data query
     query_result = runner.invoke(
         oracle_cli,
-        [c.HandlerMode.QUERY, "--sql", "SELECT COUNT(*) as customer_count FROM customers"],
+        [
+            c.HandlerMode.QUERY,
+            "--sql",
+            "SELECT COUNT(*) as customer_count FROM customers",
+        ],
     )
     tm.that(query_result.exit_code, eq=0)
     assert "customer_count" in query_result.output
@@ -205,7 +209,7 @@ def test_complete_cli_workflow():
 
 ### **API Integration Workflow Test**
 
-```text
+```python
 @pytest.mark.e2e
 def test_api_integration_workflow():
     """Test complete API workflow with real Oracle operations."""
@@ -296,7 +300,7 @@ def test_data_pipeline_workflow():
 
 E2E tests include performance validation for production readiness:
 
-```text
+```python
 @pytest.mark.e2e
 @pytest.mark.performance
 def test_high_volume_operations():
@@ -308,9 +312,7 @@ def test_high_volume_operations():
         # In production, use SQLAlchemy 2.0 Core API instead of string concatenation
         concurrent_queries = []
         for i in range(10):
-            query = (
-                f"SELECT * FROM customers WHERE id BETWEEN {i * 100} AND {(i + 1) * 100}"
-            )
+            query = f"SELECT * FROM customers WHERE id BETWEEN {i * 100} AND {(i + 1) * 100}"
             concurrent_queries.append(query)
 
         # Execute queries concurrently and measure performance
