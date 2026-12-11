@@ -9,7 +9,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Self, override
 from urllib.parse import parse_qs, urlparse
 
-from flext_core import SettingsConfigDict
+from flext_core import FlextSettingsConfig
+
 from flext_db_oracle import (
     FlextDbOracleDispatcher,
     FlextDbOracleServiceBase,
@@ -165,7 +166,7 @@ class FlextDbOracleApiRuntimeLifecycle(FlextDbOracleApiRuntimeState):
             "_FlextDbOracleEnvSettings",
             (FlextDbOracleSettings,),
             {
-                "model_config": SettingsConfigDict(
+                "model_config": FlextSettingsConfig.SettingsConfigDict(
                     env_prefix=prefix,
                     env_nested_delimiter="__",
                     extra="ignore",
