@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FILE — regenerate through `make gen` from the workspace root. -->
+<!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/engine.md`; adjust that workspace source, never this member projection. -->
 
 # flext-db-oracle - FLEXT Engine Law — Rope-Only Python Interpretation
@@ -148,12 +148,12 @@ through its normal owner.
 
 ## What stays canonical
 
-| Engine                 | Domain                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rope                   | Python analysis and refactoring: one loop and native session/index per repository per invocation, shared by DI; small dependency-closed cohorts use the same publisher within the five-second transaction budget (ADR-028 Decision 17; ADR-018 transaction contract). This does not mean one physical transaction for the whole invocation. Native refactorings first (rename, move, restructure, ImportOrganizer); custom transforms operate on the indexed PyModules through rope's public API. |
-| ast-grep               | Declarative rules (detection AND fix), one generalized rule per law (ADR-028 Decision 11, Decision 18); the rules catalog is SSOT data.                                                                                                                                                                                                                                                                                                                                                           |
-| sed                    | Non-Python text.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Generator (`make gen`) | Projections from declared templates.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Engine                   | Domain                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rope                     | Python analysis and refactoring: one loop and native session/index per repository per invocation, shared by DI; small dependency-closed cohorts use the same publisher within the five-second transaction budget (ADR-028 Decision 17; ADR-018 transaction contract). This does not mean one physical transaction for the whole invocation. Native refactorings first (rename, move, restructure, ImportOrganizer); custom transforms operate on the indexed PyModules through rope's public API. |
+| ast-grep                 | Declarative rules (detection AND fix), one generalized rule per law (ADR-028 Decision 11, Decision 18); the rules catalog is SSOT data.                                                                                                                                                                                                                                                                                                                                                           |
+| sed                      | Non-Python text.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Generator (`make check`) | Projections from declared templates.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ## Isolation by repository
 
@@ -170,9 +170,13 @@ ambient environment. Divergent member libraries never leak into engine analysis.
 
 Superseded engine routes follow the workspace's deprecated-signature window:
 a typed warning marks the route (`compat: <route> -> <new owner>; fix:
-<rewire>`), every use is reported as a finding in the consumer (the census),
-rewires land in waves through `make mod`, and the route is deleted when the
-census reaches zero. Detection without a fix form is a rule defect.
+<rewire>`), and every use is reported as a finding in the consumer (the census).
+Consumer waves organize the `make mod` corrections; they do not postpone a
+reported use, which is fixed immediately. The route is deleted within the
+one-week window defined by
+[ADR-028 Decision 7 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+An exception exists only when the operator documents and authorizes it.
+Detection without a fix form is a rule defect.
 
 ## Correction authority
 
