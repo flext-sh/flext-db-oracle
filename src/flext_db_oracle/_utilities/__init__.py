@@ -16,18 +16,10 @@ if TYPE_CHECKING:
     from flext_db_oracle._utilities.db_oracle import FlextDbOracleUtilitiesDbOracle
 
 
-__all__: tuple[str, ...] = (
-    "FlextDbOracleUtilitiesBase",
-    "FlextDbOracleUtilitiesDbOracle",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbOracleUtilitiesBase": ".base",
+    "FlextDbOracleUtilitiesDbOracle": ".db_oracle",
+}
+__all__ = ("FlextDbOracleUtilitiesBase", "FlextDbOracleUtilitiesDbOracle")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbOracleUtilitiesBase": ".base",
-        "FlextDbOracleUtilitiesDbOracle": ".db_oracle",
-    },
-    public_exports=__all__,
-    deferred_members=("FlextDbOracleUtilitiesDbOracle",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

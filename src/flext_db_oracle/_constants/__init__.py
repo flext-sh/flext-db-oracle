@@ -17,23 +17,15 @@ if TYPE_CHECKING:
     from flext_db_oracle._constants.values import FlextDbOracleConstantsValues
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbOracleConstantsBase": ".base",
+    "FlextDbOracleConstantsExceptions": ".exceptions",
+    "FlextDbOracleConstantsValues": ".values",
+}
+__all__ = (
     "FlextDbOracleConstantsBase",
     "FlextDbOracleConstantsExceptions",
     "FlextDbOracleConstantsValues",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbOracleConstantsBase": ".base",
-        "FlextDbOracleConstantsExceptions": ".exceptions",
-        "FlextDbOracleConstantsValues": ".values",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbOracleConstantsExceptions",
-        "FlextDbOracleConstantsValues",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -32,7 +32,21 @@ if TYPE_CHECKING:
     from flext_db_oracle.services.sql_builder import FlextDbOracleServiceSqlBuilder
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbOracleApiRuntime": ".api_runtime",
+    "FlextDbOracleApiRuntimeExecution": ".api_runtime_execution",
+    "FlextDbOracleApiRuntimeIntrospection": ".api_runtime_introspection",
+    "FlextDbOracleApiRuntimeLifecycle": ".api_runtime_lifecycle",
+    "FlextDbOracleApiRuntimeState": ".api_runtime_state",
+    "FlextDbOracleServiceConnection": ".connection",
+    "FlextDbOracleServicePlugin": ".plugin",
+    "FlextDbOracleServiceQuery": ".query",
+    "FlextDbOracleServiceSchema": ".schema",
+    "FlextDbOracleServiceSinger": ".singer",
+    "FlextDbOracleServiceSqlBuilder": ".sql_builder",
+    "FlextDbOracleServices": ".facade",
+}
+__all__ = (
     "FlextDbOracleApiRuntime",
     "FlextDbOracleApiRuntimeExecution",
     "FlextDbOracleApiRuntimeIntrospection",
@@ -47,22 +61,4 @@ __all__: tuple[str, ...] = (
     "FlextDbOracleServices",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbOracleApiRuntime": ".api_runtime",
-        "FlextDbOracleApiRuntimeExecution": ".api_runtime_execution",
-        "FlextDbOracleApiRuntimeIntrospection": ".api_runtime_introspection",
-        "FlextDbOracleApiRuntimeLifecycle": ".api_runtime_lifecycle",
-        "FlextDbOracleApiRuntimeState": ".api_runtime_state",
-        "FlextDbOracleServiceConnection": ".connection",
-        "FlextDbOracleServicePlugin": ".plugin",
-        "FlextDbOracleServiceQuery": ".query",
-        "FlextDbOracleServiceSchema": ".schema",
-        "FlextDbOracleServiceSinger": ".singer",
-        "FlextDbOracleServiceSqlBuilder": ".sql_builder",
-        "FlextDbOracleServices": ".facade",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
