@@ -136,7 +136,7 @@ def run_cli_command(cmd: Sequence[str]) -> tuple[int, str, str]:
     """
 
     def _run() -> tuple[int, str, str]:
-        result = u.Cli.run_raw(cmd, timeout=30)
+        result = u.Cli.run(cmd, m.Cli.RunRequest(timeout=30, check=False))
         if result.success:
             process = result.value
             return (process.outcome.raw_return_code, process.stdout, process.stderr)
