@@ -17,6 +17,7 @@ sourced from code and docstrings.
 - [Golden pattern db access](golden-pattern-db-access.md)
 - [Implementation status](implementation-status.md)
 - [Integration](integration.md)
+- [Lazy adapter pattern](lazy-adapter-pattern.md)
 - [Maintenance procedures](maintenance-procedures.md)
 - [Maintenance readme](maintenance-readme.md)
 - [Make commands](make-commands.md)

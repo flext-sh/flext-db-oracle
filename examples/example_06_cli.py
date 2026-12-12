@@ -136,7 +136,11 @@ def run_cli_command(cmd: Sequence[str]) -> tuple[int, str, str]:
     """
 
     def _run() -> tuple[int, str, str]:
+<<<<<<< HEAD
         result = u.Cli.run(cmd, m.Cli.RunRequest(timeout=30, check=False))
+=======
+        result = u.Cli.run(cmd)
+>>>>>>> origin/0.12.0-dev
         if result.success:
             process = result.value
             return (process.outcome.raw_return_code, process.stdout, process.stderr)

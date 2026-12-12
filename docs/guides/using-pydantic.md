@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FILE — regenerate through `make gen` from the workspace root. -->
+<!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/using-pydantic.md`; adjust that workspace source, never this member projection. -->
 
 # flext-db-oracle - Using Pydantic in FLEXT
@@ -68,7 +68,7 @@ Only flext-core imports `pydantic`, `pydantic_settings` or `pydantic_core`.
 Configuration annotations follow the type owner: declare model metadata as
 `ClassVar[t.ConfigDict]` and construct its value with `m.ConfigDict(...)`.
 Settings-specific metadata uses `ClassVar[t.SettingsConfigDict]` with
-`m.SettingsConfigDict(...)`, preserving the native settings key contract.
+`SettingsConfigDict(...)` (package lazy export), preserving the native settings key contract.
 The typing facade supplies the native annotation contract; the models facade
 supplies the runtime constructor. Codemods preserve every configuration argument
 and reuse the existing import-header stage to bind `t` before publication in
@@ -469,7 +469,7 @@ generator never synthesizes upstream `llms.txt` addresses or crawls whole sites.
 Locked and installed versions are separate provenance. An upstream `latest` URL
 does not establish content compatibility with the loaded version.
 The existing documentation planner, templates and atomic publication own this
-output alongside FLEXT project references during `make gen`. For the offline
+output alongside FLEXT project references during `make check`. For the offline
 target, `upg` resolves declared documentation sources and hashes in `docs.lock`,
 `setup` provisions those objects, and generation/build consume authenticated local
 bytes without networking. Required content cannot be replaced with links or stale

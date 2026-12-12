@@ -397,7 +397,11 @@ wheels = [
 [[package]]
 name = "flext-cli"
 version = "0.12.1"
+<<<<<<< HEAD
 source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#3d3a47d384a734b5efc86d196b8365dc90aa6b8a" }
+=======
+source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#ced05f523f68ca7e42b43916917dbe95c83d74a0" }
+>>>>>>> origin/0.12.0-dev
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -420,7 +424,11 @@ dependencies = [
 [[package]]
 name = "flext-core"
 version = "0.12.1"
+<<<<<<< HEAD
 source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#e4a02ee8f5c28793ef2e1610129b621a4c3d4318" }
+=======
+source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#562d7f45d3c639ddb62acebe9ff373f7aff51cbd" }
+>>>>>>> origin/0.12.0-dev
 dependencies = [
     { name = "annotated-types" },
     { name = "packaging" },
@@ -583,7 +591,11 @@ dev = [
 [[package]]
 name = "flext-infra"
 version = "0.12.3"
+<<<<<<< HEAD
 source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#6c493be697c2fdf0207ed32baf9d92d3dae12cb0" }
+=======
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#432ddd9fdbcbacc60af67834ec22e75cef734079" }
+>>>>>>> origin/0.12.0-dev
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
@@ -608,7 +620,11 @@ dependencies = [
 [[package]]
 name = "flext-tests"
 version = "0.12.0"
+<<<<<<< HEAD
 source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#f98f3160c2abb91ba3cbc5f76b999216081b5115" }
+=======
+source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#4b57d8d7c7abb83d87430f03366780880beb0cf6" }
+>>>>>>> origin/0.12.0-dev
 dependencies = [
     { name = "docker" },
     { name = "flext-cli" },
