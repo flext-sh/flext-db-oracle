@@ -41,12 +41,4 @@ install_lazy_exports(
         "FlextDbOracleModelsSchema": ".schema_models",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextDbOracleCredentialModel",
-        "FlextDbOracleModelsBase",
-        "FlextDbOracleModelsCommand",
-        "FlextDbOracleModelsConnection",
-        "FlextDbOracleModelsQuery",
-        "FlextDbOracleModelsSchema",
-    ),
 )

@@ -57,14 +57,4 @@ install_lazy_exports(
         "FlextDbOracleProtocolsSchemaModels": ".schema_models",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextDbOracleProtocolsBase",
-        "FlextDbOracleProtocolsCommandModels",
-        "FlextDbOracleProtocolsConnection",
-        "FlextDbOracleProtocolsConnectionModels",
-        "FlextDbOracleProtocolsCredential",
-        "FlextDbOracleProtocolsQuery",
-        "FlextDbOracleProtocolsQueryModels",
-        "FlextDbOracleProtocolsSchemaModels",
-    ),
 )

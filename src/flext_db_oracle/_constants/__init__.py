@@ -32,8 +32,4 @@ install_lazy_exports(
         "FlextDbOracleConstantsValues": ".values",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextDbOracleConstantsExceptions",
-        "FlextDbOracleConstantsValues",
-    ),
 )

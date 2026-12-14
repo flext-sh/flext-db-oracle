@@ -23,5 +23,4 @@ install_lazy_exports(
     globals(),
     {"FlextDbOracleTypesDbOracle": ".db_oracle", "FlextDbOracleTypingsBase": ".base"},
     public_exports=__all__,
-    deferred_members=("FlextDbOracleTypesDbOracle",),
 )
