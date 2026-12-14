@@ -44,16 +44,16 @@ make setup
 
 ```bash
 # Lint check
-make lint
+ai-hub run -- make lint
 
 # Type check
 make type-check
 
 # Run tests
-make test
+ai-hub run -- make test
 
 # All checks
-make check
+ai-hub run -- make check
 ```
 
 ## Implementation Status
@@ -140,7 +140,7 @@ make oracle-stop
 pytest tests/e2e/ -v
 
 # All tests with coverage
-make test # 100% coverage required
+ai-hub run -- make test # 100% coverage required
 ```
 
 ### Test Infrastructure
@@ -168,7 +168,7 @@ make test # 100% coverage required
 make setup
 
 # Run full test suite
-make test
+ai-hub run -- make test
 
 # Run with coverage report
 make coverage-html
@@ -337,8 +337,8 @@ make setup # Ensure environment is ready
 # ... make changes ...
 
 # Quality checks (MANDATORY before commit)
-make check # Lint + type check (quick)
-make test  # Full test suite (100% coverage required)
+ai-hub run -- make check # Lint + type check (quick)
+ai-hub run -- make test  # Full test suite (100% coverage required)
 
 # Oracle testing (when database changes made)
 make oracle-start      # Start Oracle container
@@ -346,9 +346,9 @@ make oracle-operations # Test database operations
 make oracle-stop       # Clean up
 
 # Commit with clean quality gates
-make check # Validate lint and type gates
-make test  # Validate runtime behavior
-git commit -m "feat: description of changes"
+ai-hub run -- make check # Validate lint and type gates
+ai-hub run -- make test  # Validate runtime behavior
+ai-hub run -- git commit -m "feat: description of changes"
 ```
 
 ### Code Quality Standards
@@ -396,10 +396,10 @@ PYTHONPATH=src pyrefly check src/flext_db_oracle/api.py
 
 ```bash
 # Run the canonical test suite
-make test
+ai-hub run -- make test
 
 # Revalidate after repairing failures
-make test
+ai-hub run -- make test
 ```
 
 #### Oracle Connection Issues
@@ -496,7 +496,7 @@ PYTHONPATH=src python -c "from flext_db_oracle import FlextDbOracleConstants; pr
 
 ```bash
 # Run the canonical test suite
-make test
+ai-hub run -- make test
 
 # Debug import issues
 PYTHONPATH=src python -c "import tests.unit.test_api" 2>&1

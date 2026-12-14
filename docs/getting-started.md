@@ -180,13 +180,13 @@ if api_result.success:
 
 ```bash
 # Basic health check
-python -m flext_db_oracle.cli health
+ai-hub run -- python -m flext_db_oracle.cli health
 
 # List schemas
-python -m flext_db_oracle.cli schemas
+ai-hub run -- python -m flext_db_oracle.cli schemas
 
 # Execute SQL query
-python -m flext_db_oracle.cli query "SELECT COUNT(*) FROM dual"
+ai-hub run -- python -m flext_db_oracle.cli query "SELECT COUNT(*) FROM dual"
 
 # Note: CLI formatters currently use SimpleNamespace placeholders
 ```

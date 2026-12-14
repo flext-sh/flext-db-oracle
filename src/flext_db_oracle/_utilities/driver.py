@@ -1,4 +1,4 @@
-"""Oracle database exception constants.
+"""Native Oracle driver boundary.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -8,10 +8,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from oracledb import (
-    DatabaseError as OracleDatabaseError,
-    InterfaceError as OracleInterfaceError,
-)
+import oracledb
 from sqlalchemy.exc import (
     DatabaseError as SQLAlchemyDatabaseError,
     OperationalError as SQLAlchemyOperationalError,
@@ -19,8 +16,12 @@ from sqlalchemy.exc import (
 )
 
 
-class FlextDbOracleConstantsExceptions:
+class FlextDbOracleDriver:
     """Oracle database exception type tuples."""
+
+    nodes = oracledb
+    OracleDatabaseError = oracledb.DatabaseError
+    OracleInterfaceError = oracledb.InterfaceError
 
     EXC_DB_CONNECT: ClassVar[tuple[type[Exception], ...]] = (
         ConnectionError,
@@ -41,4 +42,4 @@ class FlextDbOracleConstantsExceptions:
     """Broad Oracle DB boundary catch including SQLAlchemy errors."""
 
 
-__all__: tuple[str, ...] = ("FlextDbOracleConstantsExceptions",)
+__all__: tuple[str, ...] = ("FlextDbOracleDriver",)

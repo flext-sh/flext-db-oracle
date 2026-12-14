@@ -71,7 +71,7 @@ class FlextDbOracleClient(s):
         """
         try:
             return cls._run_cli_command(operation, params)
-        except c.DbOracle.EXC_DB_CONNECT as e:
+        except u.DbOracle.driver().EXC_DB_CONNECT as e:
             return r[str].fail_op("CLI command", e)
 
     @classmethod
@@ -117,7 +117,7 @@ class FlextDbOracleClient(s):
                 preferences_info=str(preferences),
             )
             return r[bool].ok(value=True)
-        except c.DbOracle.EXC_DB_CONNECT as e:
+        except u.DbOracle.driver().EXC_DB_CONNECT as e:
             return r[bool].fail_op("Preference configuration", e)
 
     def connect_to_oracle(
@@ -148,8 +148,8 @@ class FlextDbOracleClient(s):
             api = FlextDbOracleApi(settings)
             return self._connect_api(api)
         except (
-            t.DbOracle.OracleDatabaseError,
-            t.DbOracle.OracleInterfaceError,
+            u.DbOracle.driver().OracleDatabaseError,
+            u.DbOracle.driver().OracleInterfaceError,
             ConnectionError,
             OSError,
             SQLAlchemyOperationalError,
@@ -334,7 +334,7 @@ class FlextDbOracleClient(s):
         """
         try:
             result_data = self._adapt_data_root(data.root)
-        except c.DbOracle.EXC_DB_CONNECT as e:
+        except u.DbOracle.driver().EXC_DB_CONNECT as e:
             result = r[Sequence[p.ConfigMap]].fail_op("Data adaptation", e)
         else:
             result = r[Sequence[p.ConfigMap]].ok(result_data)
@@ -408,7 +408,7 @@ class FlextDbOracleClient(s):
                 },
             )
             return r[p.ConfigMap].ok(health_data)
-        except c.DbOracle.EXC_DB_CONNECT as e:
+        except u.DbOracle.driver().EXC_DB_CONNECT as e:
             return r[p.ConfigMap].fail_op("Health check", e)
 
     def _execute_operation(
@@ -426,7 +426,7 @@ class FlextDbOracleClient(s):
             return r[p.ConfigMap].fail("No active connection")
         try:
             return self._dispatch_operation(operation, params)
-        except c.DbOracle.EXC_DB_CONNECT as e:
+        except u.DbOracle.driver().EXC_DB_CONNECT as e:
             return r[p.ConfigMap].fail_op("Operation", e)
 
     def _dispatch_operation(
@@ -494,8 +494,8 @@ class FlextDbOracleClient(s):
         return u.try_(
             lambda: data.model_dump_json(indent=2),
             catch=(
-                t.DbOracle.OracleDatabaseError,
-                t.DbOracle.OracleInterfaceError,
+                u.DbOracle.driver().OracleDatabaseError,
+                u.DbOracle.driver().OracleInterfaceError,
                 ConnectionError,
             ),
         ).map_error(lambda e: f"JSON formatting failed: {e}")
@@ -516,8 +516,8 @@ class FlextDbOracleClient(s):
                 ),
             ),
             catch=(
-                t.DbOracle.OracleDatabaseError,
-                t.DbOracle.OracleInterfaceError,
+                u.DbOracle.driver().OracleDatabaseError,
+                u.DbOracle.driver().OracleInterfaceError,
                 ConnectionError,
             ),
             op_name="Table formatting",
@@ -547,7 +547,7 @@ class FlextDbOracleClient(s):
             return r[Callable[[p.ConfigMap], p.Result[str]]].fail(
                 f"Unsupported format: {format_type}",
             )
-        except c.DbOracle.EXC_DB_CONNECT as e:
+        except u.DbOracle.driver().EXC_DB_CONNECT as e:
             return r[Callable[[p.ConfigMap], p.Result[str]]].fail(
                 f"Formatter strategy error: {e}",
                 exception=e,

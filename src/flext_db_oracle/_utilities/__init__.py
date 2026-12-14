@@ -14,19 +14,18 @@ from flext_core.lazy import install_lazy_exports
 if TYPE_CHECKING:
     from flext_db_oracle._utilities.base import FlextDbOracleUtilitiesBase
     from flext_db_oracle._utilities.db_oracle import FlextDbOracleUtilitiesDbOracle
+    from flext_db_oracle._utilities.driver import FlextDbOracleDriver
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbOracleDriver": ".driver",
+    "FlextDbOracleUtilitiesBase": ".base",
+    "FlextDbOracleUtilitiesDbOracle": ".db_oracle",
+}
+__all__ = (
+    "FlextDbOracleDriver",
     "FlextDbOracleUtilitiesBase",
     "FlextDbOracleUtilitiesDbOracle",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbOracleUtilitiesBase": ".base",
-        "FlextDbOracleUtilitiesDbOracle": ".db_oracle",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -17,7 +17,6 @@ from flext_cli import FlextCliConstants
 
 from flext_db_oracle._constants import (
     FlextDbOracleConstantsBase,
-    FlextDbOracleConstantsExceptions,
     FlextDbOracleConstantsValues,
 )
 
@@ -36,15 +35,11 @@ class FlextDbOracleConstants(FlextCliConstants):
 
     class DbOracle(
         FlextDbOracleConstantsBase,
-        FlextDbOracleConstantsExceptions,
         FlextDbOracleConstantsValues,
     ):
         """Oracle domain constants namespace with flat SSOT members.
 
-        Exception-catch tuples (``EXC_DB_CONNECT``, ``EXC_DB_BROAD``) are owned
-        by ``flext_db_oracle._constants`` and inherited through this facade
-        subclass; every scalar, pattern, enum and literal-derived frozenset is
-        owned by ``_constants.values`` and inherited from there.
+        Database exceptions resolve through the driver at operation time.
         """
 
 
