@@ -110,7 +110,7 @@ Run daily automated checks using the maintenance script:
 
 ```bash
 # Complete audit and validation in one lifecycle
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Reports land in .reports/docs/
 ```
@@ -121,7 +121,7 @@ make check CHECK_PHASE=complete
 
 ```bash
 # Pre-commit quality check
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 ```
 
 Include the same validation in the CI/CD pipeline:
@@ -139,7 +139,7 @@ Include the same validation in the CI/CD pipeline:
 
 ```bash
 # Check for stale content (>90 days)
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 grep "stale_content" .reports/docs/audit-report.md
 
 # Review and update outdated information
@@ -150,7 +150,7 @@ grep "stale_content" .reports/docs/audit-report.md
 
 ```bash
 # Validate all external links
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 grep "broken_link" .reports/docs/audit-report.md
 
 # Update or remove broken references
@@ -161,7 +161,7 @@ grep "broken_link" .reports/docs/audit-report.md
 
 ```bash
 # Check internal document references
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 grep "broken_link" .reports/docs/audit-report.md
 
 # Fix relative paths and anchor links
@@ -199,7 +199,7 @@ grep "broken_link" .reports/docs/audit-report.md
 
 ```bash
 # Generate comprehensive audit report
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Review all files with issues
 # Focus on critical and high-severity items first
@@ -442,14 +442,14 @@ generates their reports.
 make setup
 
 # Validate the governed configuration and diagnose through its native lifecycle
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 ```
 
 #### Configuration Issues
 
 ```bash
 # Validate the declared repository layer and shared policy
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Inspect the tracked repository layer and documentation paths
 ls -la config/codegen.yaml docs/
@@ -462,7 +462,7 @@ ls -la config/codegen.yaml docs/
 time make check CHECK_PHASE=complete
 
 # Re-run after repairs; validate and audit gate the same lifecycle
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Check system resources
 df -h   # Disk space
