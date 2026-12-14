@@ -28,7 +28,6 @@ from sqlalchemy import (
 from sqlalchemy.exc import DatabaseError as SADatabaseError
 from sqlalchemy.orm import aliased as _sqlalchemy_aliased
 
-import flext_db_oracle
 from flext_db_oracle import _utilities, c, m, p, r, t
 
 if TYPE_CHECKING:
@@ -103,11 +102,6 @@ class FlextDbOracleUtilitiesDbOracle:
 
         """
         return enum_cls
-
-    @staticmethod
-    def dispatcher_enabled() -> bool:
-        """Return True when dispatcher integration should be used."""
-        return flext_db_oracle.settings.DbOracle.enable_dispatcher
 
     @staticmethod
     def validate_identifier(identifier: str) -> p.Result[bool]:
@@ -204,7 +198,7 @@ class FlextDbOracleUtilitiesDbOracle:
         return m.ConfigMap.model_validate({"root": dict(value)})
 
     @staticmethod
-    def normalize_params(params: p.ConfigMap | None) -> p.ConfigMap:
+    def _normalize_params(params: p.ConfigMap | None) -> p.ConfigMap:
         """Normalize optional parameters into ConfigMap.
 
         Returns:
@@ -446,13 +440,6 @@ class FlextDbOracleUtilitiesDbOracle:
         return engine.begin()
 
     @staticmethod
-    def _context_exit(
-        context_manager: contextlib.AbstractContextManager[SAConnection],
-    ) -> None:
-        """Exit dynamic context manager safely."""
-        context_manager.__exit__(None, None, None)
-
-    @staticmethod
     def _engine_dispose(engine: SAEngine) -> None:
         """Dispose engine resources."""
         engine.dispose()
@@ -470,7 +457,7 @@ class FlextDbOracleUtilitiesDbOracle:
             The resulting ``CursorResult[tuple[t.JsonValue, ...]]``.
 
         """
-        normalized_params = cls.normalize_params(parameters)
+        normalized_params = cls._normalize_params(parameters)
         return connection.execute(statement, normalized_params.root)
 
 

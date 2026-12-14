@@ -209,14 +209,14 @@ class TestsFlextDbOracleClientSqlUtilities:
     @staticmethod
     def test_normalize_params_returns_empty_map_for_none() -> None:
         """None params normalize to an empty ConfigMap."""
-        normalized = u.DbOracle.normalize_params(None)
+        normalized = u.DbOracle._normalize_params(None)
         tm.that(normalized.root, eq={})
 
     @staticmethod
     def test_normalize_params_passes_through_existing_map() -> None:
         """A provided ConfigMap is returned unchanged."""
         provided = m.ConfigMap(root={"query_limit": "10"})
-        normalized = u.DbOracle.normalize_params(provided)
+        normalized = u.DbOracle._normalize_params(provided)
         tm.that(normalized.root, eq={"query_limit": "10"})
 
 
