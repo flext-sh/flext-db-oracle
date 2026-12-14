@@ -165,8 +165,8 @@ class FlextDbOracleServicePlugin(FlextDbOracleServiceBase):
         return u.try_(
             _track,
             catch=(
-                t.DbOracle.OracleDatabaseError,
-                t.DbOracle.OracleInterfaceError,
+                u.DbOracle.driver().OracleDatabaseError,
+                u.DbOracle.driver().OracleInterfaceError,
                 ConnectionError,
                 SQLAlchemyOperationalError,
                 OSError,

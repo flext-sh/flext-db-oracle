@@ -32,7 +32,17 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbOracleProtocolsBase": ".base",
+    "FlextDbOracleProtocolsCommandModels": ".command_models",
+    "FlextDbOracleProtocolsConnection": ".connection_protocols",
+    "FlextDbOracleProtocolsConnectionModels": ".connection_models",
+    "FlextDbOracleProtocolsCredential": ".credential",
+    "FlextDbOracleProtocolsQuery": ".query_protocols",
+    "FlextDbOracleProtocolsQueryModels": ".query_models",
+    "FlextDbOracleProtocolsSchemaModels": ".schema_models",
+}
+__all__ = (
     "FlextDbOracleProtocolsBase",
     "FlextDbOracleProtocolsCommandModels",
     "FlextDbOracleProtocolsConnection",
@@ -43,28 +53,4 @@ __all__: tuple[str, ...] = (
     "FlextDbOracleProtocolsSchemaModels",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbOracleProtocolsBase": ".base",
-        "FlextDbOracleProtocolsCommandModels": ".command_models",
-        "FlextDbOracleProtocolsConnection": ".connection_protocols",
-        "FlextDbOracleProtocolsConnectionModels": ".connection_models",
-        "FlextDbOracleProtocolsCredential": ".credential",
-        "FlextDbOracleProtocolsQuery": ".query_protocols",
-        "FlextDbOracleProtocolsQueryModels": ".query_models",
-        "FlextDbOracleProtocolsSchemaModels": ".schema_models",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbOracleProtocolsBase",
-        "FlextDbOracleProtocolsCommandModels",
-        "FlextDbOracleProtocolsConnection",
-        "FlextDbOracleProtocolsConnectionModels",
-        "FlextDbOracleProtocolsCredential",
-        "FlextDbOracleProtocolsQuery",
-        "FlextDbOracleProtocolsQueryModels",
-        "FlextDbOracleProtocolsSchemaModels",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

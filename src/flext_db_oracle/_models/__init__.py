@@ -20,7 +20,15 @@ if TYPE_CHECKING:
     from flext_db_oracle._models.schema_models import FlextDbOracleModelsSchema
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbOracleCredentialModel": ".credential",
+    "FlextDbOracleModelsBase": ".base",
+    "FlextDbOracleModelsCommand": ".command_models",
+    "FlextDbOracleModelsConnection": ".connection_models",
+    "FlextDbOracleModelsQuery": ".query_models",
+    "FlextDbOracleModelsSchema": ".schema_models",
+}
+__all__ = (
     "FlextDbOracleCredentialModel",
     "FlextDbOracleModelsBase",
     "FlextDbOracleModelsCommand",
@@ -29,24 +37,4 @@ __all__: tuple[str, ...] = (
     "FlextDbOracleModelsSchema",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbOracleCredentialModel": ".credential",
-        "FlextDbOracleModelsBase": ".base",
-        "FlextDbOracleModelsCommand": ".command_models",
-        "FlextDbOracleModelsConnection": ".connection_models",
-        "FlextDbOracleModelsQuery": ".query_models",
-        "FlextDbOracleModelsSchema": ".schema_models",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbOracleCredentialModel",
-        "FlextDbOracleModelsBase",
-        "FlextDbOracleModelsCommand",
-        "FlextDbOracleModelsConnection",
-        "FlextDbOracleModelsQuery",
-        "FlextDbOracleModelsSchema",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

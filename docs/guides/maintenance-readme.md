@@ -76,7 +76,7 @@ reports from the validated candidate for its current status.
 
 ```bash
 # Check generated documentation, formatting, structure, and content
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Output:
 # Documentation Health Check:
@@ -98,7 +98,7 @@ projections and documentation without applying those repairs.
 ```bash
 # Complete maintenance checks: verify projections and formatting,
 # then validate and audit the documentation
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Reports land in .reports/docs/ (audit-report.md, audit-summary.json)
 ```
@@ -107,7 +107,7 @@ make check CHECK_PHASE=complete
 
 ```bash
 # Run the complete maintenance checks from the workspace root
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 ```
 
 ## 📋 Maintenance Framework
@@ -119,7 +119,7 @@ make check CHECK_PHASE=complete
 Automated analysis of documentation quality, freshness, and completeness.
 
 ```bash
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 # Generates: .reports/docs/audit-report.md
 ```
 
@@ -136,7 +136,7 @@ make check CHECK_PHASE=complete
 Comprehensive validation of markdown syntax, links, and references.
 
 ```bash
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 # Validation failures fail the lifecycle with a non-zero exit
 ```
 
@@ -153,7 +153,7 @@ make check CHECK_PHASE=complete
 Intelligent content enhancement and formatting improvements.
 
 ```bash
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 # Review the resulting formatting and documentation findings
 ```
 
@@ -311,7 +311,7 @@ chmod +x .git/hooks/pre-commit
 ```bash
 # Automated documentation checks (CI/CD scheduled or local):
 # projection and formatting checks, validation, and audit in one verb
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 ```
 
 ### Weekly Review Process
@@ -344,7 +344,7 @@ cat .reports/docs/validate-report.md
 
 ```bash
 # Run comprehensive maintenance
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Review all metrics and trends
 # Update configuration if needed
@@ -375,7 +375,7 @@ make check CHECK_PHASE=complete
 
 ```bash
 # Identify stale files from the audit report
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 grep "stale_content" .reports/docs/audit-report.md
 
 # Update with current information
@@ -387,7 +387,7 @@ grep "stale_content" .reports/docs/audit-report.md
 
 ```bash
 # Find broken links in the audit report
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 grep "broken_link" .reports/docs/audit-report.md
 
 # Update URLs or remove dead links
@@ -399,7 +399,7 @@ grep "broken_link" .reports/docs/audit-report.md
 
 ```bash
 # Check style problems in the audit report
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 grep -E "broken_link|forbidden_term" .reports/docs/audit-report.md
 
 # Standardize formatting
@@ -556,20 +556,20 @@ Links: 95% healthy
 
 ```bash
 # Check Python environment
-python --version
+ai-hub run -- python --version
 
 # Provision the declared tools and frozen dependencies
 make setup
 
 # Validate the governed configuration and diagnose through its native lifecycle
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 ```
 
 #### Configuration Problems
 
 ```bash
 # Validate the declared repository layer and shared policy
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 
 # Inspect the tracked repository layer and documentation paths
 ls -la config/codegen.yaml docs/
@@ -582,7 +582,7 @@ ls -la config/codegen.yaml docs/
 time make check CHECK_PHASE=complete
 
 # Keep the complete diagnostics and the native exit status
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 ```
 
 #### Report Generation Issues

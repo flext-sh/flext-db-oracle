@@ -11,11 +11,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
 import oracledb
 from flext_cli import FlextCliTypes
 
-from flext_db_oracle import typings
-from tests import FlextDbOracleTypes, c, tm
+from flext_db_oracle import typings, u
+from tests import FlextDbOracleTypes, tm
 
 
 class TestsFlextDbOracleTypings:
@@ -46,7 +47,7 @@ class TestsFlextDbOracleTypings:
         tm.that(FlextDbOracleTypes.DbOracle, none=False)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("attribute", "expected"),
         [
             ("OracleDatabaseError", oracledb.DatabaseError),
@@ -58,7 +59,7 @@ class TestsFlextDbOracleTypings:
         expected: type[Exception],
     ) -> None:
         """Oracle exception aliases bind to the driver's exception classes."""
-        bound = getattr(FlextDbOracleTypes.DbOracle, attribute)
+        bound = getattr(u.DbOracle.driver(), attribute)
         tm.ok(bound is expected)
         tm.ok(issubclass(bound, Exception))
 

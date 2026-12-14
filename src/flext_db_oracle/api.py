@@ -10,6 +10,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from flext_db_oracle import FlextDbOracleSettings
 from flext_db_oracle.services import (
     FlextDbOracleApiRuntime,
@@ -36,7 +38,23 @@ class FlextDbOracleApi(FlextDbOracleApiRuntime):
         FlextDbOracleApiRuntimeLifecycle.__init__(self, resolved, context_name)
 
 
-db_oracle: FlextDbOracleApi = FlextDbOracleApi.fetch_global()
-"""Process-wide Oracle API facade singleton resolved from the global container."""
+if TYPE_CHECKING:
+    db_oracle: FlextDbOracleApi
+
+
+def __getattr__(name: str) -> FlextDbOracleApi:
+    """Resolve the db_oracle singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "db_oracle":
+        return FlextDbOracleApi.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextDbOracleApi", "db_oracle"]

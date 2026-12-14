@@ -14,6 +14,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from types import MappingProxyType
 
+import flext_infra
+
 from tests import FlextDbOracleClient, c, m, tm, u
 
 
@@ -60,7 +62,7 @@ class TestsFlextDbOracleClientSqlUtilities:
     """Identifier, SQL, hash, result-formatting, and parameter contracts."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("identifier", "expected"),
         [("valid_name", "valid_name"), ("Table1", "Table1"), ("COL_A_1", "COL_A_1")],
     )
@@ -74,7 +76,7 @@ class TestsFlextDbOracleClientSqlUtilities:
         tm.that(result.unwrap(), eq=expected)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("identifier", "error"),
         [
             ("", "Empty Oracle identifier"),
@@ -104,7 +106,9 @@ class TestsFlextDbOracleClientSqlUtilities:
     # -- validate_identifier ----------------------------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize("identifier", ["my_col", "employees", "T1"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "identifier", ["my_col", "employees", "T1"]
+    )
     def test_validate_identifier_accepts_normal_names(identifier: str) -> None:
         """Ordinary identifiers validate successfully to True."""
         result = u.DbOracle.validate_identifier(identifier)
@@ -112,7 +116,7 @@ class TestsFlextDbOracleClientSqlUtilities:
         tm.ok(result.unwrap())
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("identifier", "error"),
         [
             ("", "Empty Oracle identifier"),
@@ -140,7 +144,7 @@ class TestsFlextDbOracleClientSqlUtilities:
     # -- format_sql_for_oracle --------------------------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("raw", "expected"),
         [
             ("SELECT   1  FROM dual", "SELECT 1 FROM dual"),
@@ -189,7 +193,9 @@ class TestsFlextDbOracleClientSqlUtilities:
     # -- format_query_result ----------------------------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize("payload", [{"a": 1}, MappingProxyType({"a": 1})])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "payload", [{"a": 1}, MappingProxyType({"a": 1})]
+    )
     def test_format_result_json_emits_json_text(payload: Mapping[str, int]) -> None:
         """JSON formatting yields parseable JSON for the payload."""
         result = u.DbOracle.format_query_result(payload, "json")
@@ -203,21 +209,6 @@ class TestsFlextDbOracleClientSqlUtilities:
         result = u.DbOracle.format_query_result(payload)
         tm.ok(result.success)
         tm.that(result.unwrap(), eq=str(payload))
-
-    # -- normalize_params -------------------------------------------------
-
-    @staticmethod
-    def test_normalize_params_returns_empty_map_for_none() -> None:
-        """None params normalize to an empty ConfigMap."""
-        normalized = u.DbOracle.normalize_params(None)
-        tm.that(normalized.root, eq={})
-
-    @staticmethod
-    def test_normalize_params_passes_through_existing_map() -> None:
-        """A provided ConfigMap is returned unchanged."""
-        provided = m.ConfigMap(root={"query_limit": "10"})
-        normalized = u.DbOracle.normalize_params(provided)
-        tm.that(normalized.root, eq={"query_limit": "10"})
 
 
 class TestsFlextDbOracleClientPreferences:

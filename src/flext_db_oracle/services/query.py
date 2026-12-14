@@ -12,7 +12,7 @@ from collections.abc import Mapping, Sequence
 
 from sqlalchemy import text
 
-from flext_db_oracle import FlextDbOracleServiceBase, c, m, p, r, t, u
+from flext_db_oracle import FlextDbOracleServiceBase, m, p, r, t, u
 
 
 class FlextDbOracleServiceQuery(FlextDbOracleServiceBase):
@@ -56,7 +56,7 @@ class FlextDbOracleServiceQuery(FlextDbOracleServiceBase):
             with self._engine_begin(engine_result.value) as conn:
                 result = conn.execute(text(sql), batch)
                 return r[int].ok(max(result.rowcount, 0))
-        except c.DbOracle.EXC_DB_BROAD as exc:
+        except u.DbOracle.driver().EXC_DB_BROAD as exc:
             return r[int].fail_op("Bulk execution", exc)
 
     def execute_query(
@@ -92,7 +92,7 @@ class FlextDbOracleServiceQuery(FlextDbOracleServiceBase):
                 result = self._connection_execute(conn, text(sql), params)
                 rowcount = max(result.rowcount, 0)
                 return r[int].ok(rowcount)
-        except c.DbOracle.EXC_DB_BROAD as exc:
+        except u.DbOracle.driver().EXC_DB_BROAD as exc:
             return r[int].fail_op("Statement execution", exc)
 
     def fetch_models[M: p.BaseModel](
@@ -120,7 +120,7 @@ class FlextDbOracleServiceQuery(FlextDbOracleServiceBase):
                     connection=conn,
                 )
                 return r[Sequence[M]].ok(tuple(rows))
-        except c.DbOracle.EXC_DB_BROAD as exc:
+        except u.DbOracle.driver().EXC_DB_BROAD as exc:
             return r[Sequence[M]].fail_op("Typed fetch", exc)
 
     def fetch_one(

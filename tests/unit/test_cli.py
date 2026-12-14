@@ -12,6 +12,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 from tests import (
     FlextDbOracleApi,
     FlextDbOracleClient,
@@ -37,7 +39,7 @@ class TestsFlextDbOracleCli:
         """Client construction and preference state contracts."""
 
         @staticmethod
-        @c.Tests.MARK.parametrize("debug", [True, False])
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize("debug", [True, False])
         def test_construction_exposes_requested_debug_flag(*, debug: bool) -> None:
             """The ``debug`` public field reflects the constructor argument."""
             client = FlextDbOracleClient(debug=debug)
@@ -50,7 +52,7 @@ class TestsFlextDbOracleCli:
             tm.that(client.current_connection, none=True)
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             ("preference_key", "expected_value"),
             [
                 ("default_output_format", "table"),
@@ -128,7 +130,7 @@ class TestsFlextDbOracleCli:
     # ---- fail-fast without a connection ----------------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("method_name", "args"),
         [
             ("execute_query", ("SELECT 1 FROM DUAL",)),
@@ -307,7 +309,9 @@ class TestsFlextDbOracleCli:
     # ---- output formatting -----------------------------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize("format_type", ["table", "json", "csv"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "format_type", ["table", "json", "csv"]
+    )
     def test_format_query_result_produces_non_empty_string(
         format_type: str,
     ) -> None:

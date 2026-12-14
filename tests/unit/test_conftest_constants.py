@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from tests import c, tm, u
+import flext_infra
+
+from tests import c, tm
 
 
 class TestsFlextDbOracleConftestConstants:
@@ -41,7 +43,7 @@ class TestsFlextDbOracleConftestConstants:
         tm.that(config, is_=Mapping)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("key", "expected"),
         [
             ("service", "oracle-db"),
@@ -74,5 +76,5 @@ class TestsFlextDbOracleConftestConstants:
     def test_missing_container_lookup_raises_key_error() -> None:
         # Error path: unknown container names are not silently defaulted.
         """Test missing container lookup raises key error."""
-        with u.Tests.raises(KeyError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(KeyError):
             _ = c.Tests.SHARED_CONTAINERS["flext-nonexistent-test"]

@@ -13,7 +13,6 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, ClassVar
 from urllib.parse import quote_plus
 
-import oracledb
 from flext_cli import u
 from flext_core import FlextTypingNativeExport
 from sqlalchemy import (
@@ -29,11 +28,12 @@ from sqlalchemy import (
 from sqlalchemy.exc import DatabaseError as SADatabaseError
 from sqlalchemy.orm import aliased as _sqlalchemy_aliased
 
-from flext_db_oracle import c, m, p, r, settings, t
+from flext_db_oracle import _utilities, c, m, p, r, t
 
 if TYPE_CHECKING:
     import contextlib
 
+    import oracledb
     from sqlalchemy.engine import CursorResult
     from sqlalchemy.pool import ConnectionPoolEntry, PoolProxiedConnection
 
@@ -50,6 +50,16 @@ class FlextDbOracleUtilitiesDbOracle:
         parsed = u.DbOracle.Args.parse_kwargs(kwargs, enum_fields)
 
     """
+
+    @staticmethod
+    def driver() -> type[_utilities.FlextDbOracleDriver]:
+        """Resolve the Oracle SDK on first database operation.
+
+        Returns:
+            Native driver bindings and exception groups.
+
+        """
+        return _utilities.FlextDbOracleDriver
 
     # Driver connections currently checked out of any engine built here: the
     # set a signal handler cancels so a killed process leaves no server call.
@@ -92,11 +102,6 @@ class FlextDbOracleUtilitiesDbOracle:
 
         """
         return enum_cls
-
-    @staticmethod
-    def dispatcher_enabled() -> bool:
-        """Return True when dispatcher integration should be used."""
-        return settings.DbOracle.enable_dispatcher
 
     @staticmethod
     def validate_identifier(identifier: str) -> p.Result[bool]:
@@ -193,18 +198,6 @@ class FlextDbOracleUtilitiesDbOracle:
         return m.ConfigMap.model_validate({"root": dict(value)})
 
     @staticmethod
-    def normalize_params(params: p.ConfigMap | None) -> p.ConfigMap:
-        """Normalize optional parameters into ConfigMap.
-
-        Returns:
-            The resulting ``m.ConfigMap``.
-
-        """
-        if params is not None:
-            return params
-        return m.ConfigMap(root={})
-
-    @staticmethod
     def _parse_count_value(value: str) -> int:
         """Parse row count value from a numeric count string.
 
@@ -259,9 +252,9 @@ class FlextDbOracleUtilitiesDbOracle:
             driver_args["tcp_connect_timeout"] = options.connect_timeout
         if options.mode is not None:
             driver_args["mode"] = (
-                oracledb.AUTH_MODE_SYSDBA
+                cls.driver().nodes.AUTH_MODE_SYSDBA
                 if options.mode == "SYSDBA"
-                else oracledb.AUTH_MODE_SYSOPER
+                else cls.driver().nodes.AUTH_MODE_SYSOPER
             )
         extra_args = options.connect_args or {}
         conflicting = sorted(driver_args.keys() & extra_args.keys())
@@ -435,20 +428,12 @@ class FlextDbOracleUtilitiesDbOracle:
         return engine.begin()
 
     @staticmethod
-    def _context_exit(
-        context_manager: contextlib.AbstractContextManager[SAConnection],
-    ) -> None:
-        """Exit dynamic context manager safely."""
-        context_manager.__exit__(None, None, None)
-
-    @staticmethod
     def _engine_dispose(engine: SAEngine) -> None:
         """Dispose engine resources."""
         engine.dispose()
 
-    @classmethod
+    @staticmethod
     def _connection_execute(
-        cls,
         connection: SAConnection,
         statement: TextClause,
         parameters: p.ConfigMap | None = None,
@@ -459,8 +444,9 @@ class FlextDbOracleUtilitiesDbOracle:
             The resulting ``CursorResult[tuple[t.JsonValue, ...]]``.
 
         """
-        normalized_params = cls.normalize_params(parameters)
-        return connection.execute(statement, normalized_params.root)
+        return connection.execute(
+            statement, parameters.root if parameters is not None else {}
+        )
 
 
 __all__: tuple[str, ...] = ("FlextDbOracleUtilitiesDbOracle",)
