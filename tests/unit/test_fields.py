@@ -7,7 +7,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import FlextDbOracleSettings, c, m, tm, u
+import flext_infra
+
+from tests import FlextDbOracleSettings, c, m, tm
 
 
 class TestsFlextDbOracleFields:
@@ -80,7 +82,9 @@ class TestsFlextDbOracleFields:
     @staticmethod
     def test_query_result_rejects_row_column_mismatch() -> None:
         """A row whose width differs from the column count is rejected."""
-        with u.Tests.raises(ValueError, match="match column count"):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            ValueError, match="match column count"
+        ):
             m.DbOracle.QueryResult(
                 query="SELECT a FROM t",
                 columns=("a",),

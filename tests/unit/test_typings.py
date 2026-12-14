@@ -11,11 +11,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
 import oracledb
 from flext_cli import FlextCliTypes
 
 from flext_db_oracle import typings, u
-from tests import FlextDbOracleTypes, c, tm
+from tests import FlextDbOracleTypes, tm
 
 
 class TestsFlextDbOracleTypings:
@@ -46,7 +47,7 @@ class TestsFlextDbOracleTypings:
         tm.that(FlextDbOracleTypes.DbOracle, none=False)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("attribute", "expected"),
         [
             ("OracleDatabaseError", oracledb.DatabaseError),

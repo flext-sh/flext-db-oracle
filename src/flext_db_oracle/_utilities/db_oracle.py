@@ -198,18 +198,6 @@ class FlextDbOracleUtilitiesDbOracle:
         return m.ConfigMap.model_validate({"root": dict(value)})
 
     @staticmethod
-    def _normalize_params(params: p.ConfigMap | None) -> p.ConfigMap:
-        """Normalize optional parameters into ConfigMap.
-
-        Returns:
-            The resulting ``m.ConfigMap``.
-
-        """
-        if params is not None:
-            return params
-        return m.ConfigMap(root={})
-
-    @staticmethod
     def _parse_count_value(value: str) -> int:
         """Parse row count value from a numeric count string.
 
@@ -444,9 +432,8 @@ class FlextDbOracleUtilitiesDbOracle:
         """Dispose engine resources."""
         engine.dispose()
 
-    @classmethod
+    @staticmethod
     def _connection_execute(
-        cls,
         connection: SAConnection,
         statement: TextClause,
         parameters: p.ConfigMap | None = None,
@@ -457,8 +444,9 @@ class FlextDbOracleUtilitiesDbOracle:
             The resulting ``CursorResult[tuple[t.JsonValue, ...]]``.
 
         """
-        normalized_params = cls._normalize_params(parameters)
-        return connection.execute(statement, normalized_params.root)
+        return connection.execute(
+            statement, parameters.root if parameters is not None else {}
+        )
 
 
 __all__: tuple[str, ...] = ("FlextDbOracleUtilitiesDbOracle",)

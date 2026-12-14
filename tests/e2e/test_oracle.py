@@ -14,12 +14,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+import flext_infra
+
 from tests import FlextDbOracleApi, FlextDbOracleSettings, c, p, t, tm, u
 
 _NOT_CONNECTED = "not connected to database"
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def offline_settings() -> FlextDbOracleSettings:
     """Return settings for an unreachable host in offline contract tests."""
     return FlextDbOracleSettings.model_validate({
@@ -33,7 +35,7 @@ def offline_settings() -> FlextDbOracleSettings:
     })
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def offline_api(offline_settings: FlextDbOracleSettings) -> FlextDbOracleApi:
     """Unconnected API instance for pure-logic and error-path behavior.
 
@@ -101,7 +103,7 @@ class TestsFlextDbOracleOracle:
         tm.that(status["transaction_available"], eq=True)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("singer_type", "expected_oracle_type"),
         list(c.Tests.SINGER_TYPE_MAP_TEST_CASES.items()),
     )
@@ -160,7 +162,7 @@ class TestsFlextDbOracleOracle:
                 self._row_mapping(result2.value[0]),
             )
 
-    @c.Tests.MARK.e2e
+    @flext_infra.FlextInfraTestRunner.nodes.mark.e2e
     def test_complete_crud_workflow_returns_expected_results(
         self,
         real_oracle_config: FlextDbOracleSettings,
@@ -225,7 +227,7 @@ class TestsFlextDbOracleOracle:
             finally:
                 api.execute_sql(f"DROP TABLE {table}")
 
-    @c.Tests.MARK.e2e
+    @flext_infra.FlextInfraTestRunner.nodes.mark.e2e
     def test_concurrent_apis_return_independent_query_results(
         self,
         real_oracle_config: FlextDbOracleSettings,
@@ -238,8 +240,8 @@ class TestsFlextDbOracleOracle:
         tm.that(row2["SOURCE"], eq="API2")
 
     @staticmethod
-    @c.Tests.MARK.e2e
-    @c.Tests.MARK.benchmark
+    @flext_infra.FlextInfraTestRunner.nodes.mark.e2e
+    @flext_infra.FlextInfraTestRunner.nodes.mark.benchmark
     def test_benchmark_query_returns_single_row(
         real_oracle_config: FlextDbOracleSettings,
     ) -> None:

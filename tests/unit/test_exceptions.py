@@ -6,8 +6,10 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 from flext_db_oracle import FlextDbOracleExceptions
-from tests import c, e, tm, u
+from tests import e, tm
 
 
 class TestsFlextDbOracleExceptions:
@@ -29,7 +31,9 @@ class TestsFlextDbOracleExceptions:
 
         """
         message = "explode now"
-        with u.Tests.raises(e.BaseError, match="explode"):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            e.BaseError, match="explode"
+        ):
             raise FlextDbOracleExceptions.Error(message)
 
     @staticmethod
@@ -87,10 +91,12 @@ class TestsFlextDbOracleExceptions:
         )
 
         tm.that(error.query_id, eq="q-42")
-        tm.that(error.elapsed_time, eq=u.Tests.approx(12.5))
+        tm.that(
+            error.elapsed_time, eq=flext_infra.FlextInfraTestRunner.nodes.approx(12.5)
+        )
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("factory", "base"),
         [
             (FlextDbOracleExceptions.Error, e.BaseError),
@@ -113,7 +119,7 @@ class TestsFlextDbOracleExceptions:
         tm.that(FlextDbOracleExceptions.__mro__, has=e)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "factory",
         [
             FlextDbOracleExceptions.Error,
@@ -127,7 +133,9 @@ class TestsFlextDbOracleExceptions:
     ) -> None:
         """Each Oracle error can be raised and caught as a builtin Exception."""
         message = "raised message"
-        with u.Tests.raises(Exception, match="raised message") as exc_info:
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            Exception, match="raised message"
+        ) as exc_info:
             raise factory(message)
 
         tm.that(str(exc_info.value), has="raised message")
