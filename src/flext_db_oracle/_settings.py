@@ -13,7 +13,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated, Literal, Self
+from typing import TYPE_CHECKING, Annotated, Literal, Self
 
 from flext_cli import FlextCliSettings, m
 from pydantic_settings import SettingsConfigDict
@@ -132,9 +132,23 @@ class FlextDbOracleSettings(FlextCliSettings):
 DbOracleSettings = FlextDbOracleSettings.DbOracleSettings
 """Public model for namespaced Oracle connection and pool settings."""
 
-settings: FlextDbOracleSettings = FlextDbOracleSettings.fetch_global()
-"""Pre-instantiated project settings singleton.
+if TYPE_CHECKING:
+    settings: FlextDbOracleSettings
 
-Import it with ``from flext_db_oracle import settings``.
-"""
+
+def __getattr__(name: str) -> FlextDbOracleSettings:
+    """Resolve the settings singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "settings":
+        return FlextDbOracleSettings.fetch_global()
+    raise AttributeError(name)
+
+
 __all__: list[str] = ["DbOracleSettings", "FlextDbOracleSettings", "settings"]
