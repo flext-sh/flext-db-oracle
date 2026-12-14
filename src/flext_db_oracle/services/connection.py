@@ -56,7 +56,7 @@ class FlextDbOracleServiceConnection(FlextDbOracleServiceBase):
         try:
             with self._engine_connect(engine) as conn:
                 _ = self._connection_execute(conn, text("SELECT 1 FROM dual"))
-        except c.DbOracle.EXC_DB_BROAD as exc:
+        except u.DbOracle.driver().EXC_DB_BROAD as exc:
             self._engine_dispose(engine)
             self.logger.exception("Oracle connection failed")
             return r[Self](error=f"Connection failed: {exc}", success=False)
@@ -203,7 +203,7 @@ class FlextDbOracleServiceConnection(FlextDbOracleServiceBase):
             with self._engine_connect(engine_result.value) as conn:
                 _ = self._connection_execute(conn, text("SELECT 1 FROM dual"))
             return r[bool].ok(value=True)
-        except c.DbOracle.EXC_DB_BROAD as exc:
+        except u.DbOracle.driver().EXC_DB_BROAD as exc:
             return r[bool].fail_op("Connection test", exc)
 
     @contextmanager

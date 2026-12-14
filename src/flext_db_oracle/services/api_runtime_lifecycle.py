@@ -79,7 +79,7 @@ class FlextDbOracleApiRuntimeLifecycle(FlextDbOracleApiRuntimeState):
         try:
             self.logger.debug("Disconnecting on context exit")
             self._services.disconnect()
-        except c.DbOracle.EXC_DB_BROAD as exc:
+        except u.DbOracle.driver().EXC_DB_BROAD as exc:
             self.logger.warning("Disconnect failed on context exit", error=str(exc))
 
     @property

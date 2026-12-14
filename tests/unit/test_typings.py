@@ -14,7 +14,7 @@ from __future__ import annotations
 import oracledb
 from flext_cli import FlextCliTypes
 
-from flext_db_oracle import typings
+from flext_db_oracle import typings, u
 from tests import FlextDbOracleTypes, c, tm
 
 
@@ -58,7 +58,7 @@ class TestsFlextDbOracleTypings:
         expected: type[Exception],
     ) -> None:
         """Oracle exception aliases bind to the driver's exception classes."""
-        bound = getattr(FlextDbOracleTypes.DbOracle, attribute)
+        bound = getattr(u.DbOracle.driver(), attribute)
         tm.ok(bound is expected)
         tm.ok(issubclass(bound, Exception))
 

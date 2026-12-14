@@ -130,7 +130,7 @@ class FlextDbOracleServiceBase(FlextService, u.DbOracle):
                     m.Dict(root=dict(row)) for row in result.mappings().all()
                 ]
                 return r[Sequence[p.Dict]].ok(rows)
-        except c.DbOracle.EXC_DB_BROAD as error:
+        except u.DbOracle.driver().EXC_DB_BROAD as error:
             return r[Sequence[p.Dict]].fail_op("Query execution", error)
 
 

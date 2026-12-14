@@ -148,8 +148,8 @@ class FlextDbOracleServiceSchema(FlextDbOracleServiceBase):
         return u.try_(
             _fetch_keys,
             catch=(
-                t.DbOracle.OracleDatabaseError,
-                t.DbOracle.OracleInterfaceError,
+                u.DbOracle.driver().OracleDatabaseError,
+                u.DbOracle.driver().OracleInterfaceError,
                 ConnectionError,
                 SQLAlchemyDatabaseError,
                 SQLAlchemyOperationalError,
@@ -217,8 +217,8 @@ class FlextDbOracleServiceSchema(FlextDbOracleServiceBase):
         return u.try_(
             _fetch_metadata,
             catch=(
-                t.DbOracle.OracleDatabaseError,
-                t.DbOracle.OracleInterfaceError,
+                u.DbOracle.driver().OracleDatabaseError,
+                u.DbOracle.driver().OracleInterfaceError,
                 ConnectionError,
                 SQLAlchemyOperationalError,
                 OSError,
@@ -265,8 +265,8 @@ class FlextDbOracleServiceSchema(FlextDbOracleServiceBase):
         return u.try_(
             _fetch_count,
             catch=(
-                t.DbOracle.OracleDatabaseError,
-                t.DbOracle.OracleInterfaceError,
+                u.DbOracle.driver().OracleDatabaseError,
+                u.DbOracle.driver().OracleInterfaceError,
                 ConnectionError,
                 SQLAlchemyOperationalError,
                 OSError,

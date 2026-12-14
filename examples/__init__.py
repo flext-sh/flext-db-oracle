@@ -31,7 +31,24 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "c": "flext_db_oracle",
+    "config": "flext_db_oracle",
+    "d": "flext_db_oracle",
+    "db_oracle": "flext_db_oracle",
+    "e": "flext_db_oracle",
+    "h": "flext_db_oracle",
+    "m": "flext_db_oracle",
+    "main": "flext_db_oracle",
+    "p": "flext_db_oracle",
+    "r": "flext_db_oracle",
+    "s": "flext_db_oracle",
+    "settings": "flext_db_oracle",
+    "t": "flext_db_oracle",
+    "u": "flext_db_oracle",
+    "x": "flext_db_oracle",
+}
+__all__ = (
     "c",
     "config",
     "d",
@@ -49,25 +66,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "c": "flext_db_oracle",
-        "config": "flext_db_oracle",
-        "d": "flext_db_oracle",
-        "db_oracle": "flext_db_oracle",
-        "e": "flext_db_oracle",
-        "h": "flext_db_oracle",
-        "m": "flext_db_oracle",
-        "main": "flext_db_oracle",
-        "p": "flext_db_oracle",
-        "r": "flext_db_oracle",
-        "s": "flext_db_oracle",
-        "settings": "flext_db_oracle",
-        "t": "flext_db_oracle",
-        "u": "flext_db_oracle",
-        "x": "flext_db_oracle",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

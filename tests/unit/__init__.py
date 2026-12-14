@@ -16,17 +16,10 @@ if TYPE_CHECKING:
     from tests.unit.test_statement_builders import TestsFlextDbOracleStatementBuilders
 
 
-__all__: tuple[str, ...] = (
-    "TestsFlextDbOracleDriverSession",
-    "TestsFlextDbOracleStatementBuilders",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "TestsFlextDbOracleDriverSession": ".test_driver_session",
+    "TestsFlextDbOracleStatementBuilders": ".test_statement_builders",
+}
+__all__ = ("TestsFlextDbOracleDriverSession", "TestsFlextDbOracleStatementBuilders")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "TestsFlextDbOracleDriverSession": ".test_driver_session",
-        "TestsFlextDbOracleStatementBuilders": ".test_statement_builders",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
