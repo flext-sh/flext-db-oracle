@@ -131,10 +131,9 @@ ai-hub run -- make check
 # Unit tests (no external dependencies)
 pytest tests/unit/ -v
 
-# Integration tests (requires Oracle container)
-make oracle-start
-pytest tests/integration/ -v
-make oracle-stop
+# Integration tests: the shared_oracle_container fixture starts
+# container flext-oracle-db-test through FlextTestsDocker
+make tests TESTS=tests/integration
 
 # End-to-end tests
 pytest tests/e2e/ -v
@@ -178,17 +177,9 @@ open htmlcov/index.html
 #### Oracle Integration Testing
 
 ```bash
-# Start Oracle container
-make oracle-start
-
-# Test connectivity
-make oracle-connect
-
-# Run integration tests
-pytest tests/integration/ -v
-
-# Clean up
-make oracle-stop
+# The shared_oracle_container fixture (tests/conftest.py) starts container
+# flext-oracle-db-test via FlextTestsDocker and skips if TCP is not ready
+make tests TESTS=tests/integration
 ```
 
 ## Lessons Learned & Best Practices
@@ -340,10 +331,9 @@ make setup # Ensure environment is ready
 ai-hub run -- make check # Lint + type check (quick)
 ai-hub run -- make tests  # Full test suite (100% coverage required)
 
-# Oracle testing (when database changes made)
-make oracle-start      # Start Oracle container
-make oracle-operations # Test database operations
-make oracle-stop       # Clean up
+# Oracle testing (when database changes made); the shared_oracle_container
+# fixture starts container flext-oracle-db-test
+make tests TESTS=tests/integration
 
 # Commit with clean quality gates
 ai-hub run -- make check # Validate lint and type gates

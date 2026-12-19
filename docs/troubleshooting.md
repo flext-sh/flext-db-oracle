@@ -108,11 +108,10 @@ DataFrame support.
 ### Oracle XE container
 
 ```bash
-# Start test Oracle
-make oracle-start
-
-# Connect to localhost:1521/XEPDB1
-# Username: system, Password: Oracle123
+# The shared_oracle_container fixture (tests/conftest.py) starts container
+# flext-oracle-db-test through FlextTestsDocker; the port is published to
+# TEST_ORACLE_PORT for the session.
+make tests TESTS=tests/integration
 ```
 
 ---

@@ -280,9 +280,7 @@ edge-case coverage
 - name: Run Tests
   run: |
     make setup
-    make oracle-start
-    make tests
-    make oracle-stop
+    make tests TESTS=tests/integration  # fixture starts the container
 ```
 
 ______________________________________________________________________
