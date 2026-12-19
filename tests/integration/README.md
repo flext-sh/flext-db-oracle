@@ -259,11 +259,13 @@ Integration tests use isolated test schemas to avoid conflicts:
 
 ### **Docker Integration**
 
+The Oracle container (`flext-oracle-db-test`) is managed by the
+`shared_oracle_container` pytest fixture in `tests/conftest.py`, which uses
+`FlextTestsDocker` from `flext-tests`. Tests that request it are marked
+`docker` and `oracle`; no separate start/stop command exists.
+
 ```bash
-# Complete test environment setup
-make test-integration-setup   # Start Oracle XE and configure schemas
-make test-integration         # Run integration tests
-make test-integration-cleanup # Stop Oracle and cleanup resources
+make tests TESTS=tests/integration # Fixture starts Oracle and runs the tests
 ```
 
 ### **Continuous Integration**
