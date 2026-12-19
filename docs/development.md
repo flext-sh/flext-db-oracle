@@ -395,8 +395,8 @@ ai-hub run -- make tests
 #### Oracle Connection Issues
 
 ```bash
-# Test Oracle connectivity
-make oracle-connect
+# Test Oracle connectivity (the fixture starts the container)
+make tests TESTS=tests/integration
 
 # Check configuration
 PYTHONPATH=src python -c "

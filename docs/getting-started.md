@@ -141,7 +141,7 @@ docker-compose -f docker-compose.oracle.yml up -d
 docker-compose -f docker-compose.oracle.yml logs -f oracle-xe
 
 # Test connectivity once ready
-make oracle-connect
+make tests TESTS=tests/integration
 ```
 
 **Connection Details**:
