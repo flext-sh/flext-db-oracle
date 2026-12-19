@@ -171,9 +171,8 @@ from flext_db_oracle import TDbOracleQueryResult, TDbOracleConnectionStatus
 
 All code must pass these validation steps:
 
-- `make lint` - Ruff linting with ALL rules enabled
-- `make type-check` - MyPy strict type checking
-- `make test` - Test suite with 90%+ coverage requirement
+- `make lints` - Ruff linting and Pyrefly strict type checking
+- `make tests` - Test suite with 90%+ coverage requirement
 - `make security` - Security scanning with Bandit and pip-audit
 
 ---

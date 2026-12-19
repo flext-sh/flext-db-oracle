@@ -180,7 +180,7 @@ Our test suite follows Clean Architecture principles with clear separation of co
 
 ```bash
 # Run all tests
-make test
+make tests
 
 # Run tests by category
 pytest tests/unit/        # Unit tests only
@@ -217,7 +217,7 @@ docker-compose -f docker-compose.oracle.yml up -d
 docker-compose -f docker-compose.oracle.yml logs -f oracle-xe
 
 # Run integration tests
-make test-integration
+make tests TESTS=tests/integration
 
 # Cleanup
 docker-compose -f docker-compose.oracle.yml down -v
@@ -229,7 +229,7 @@ All tests must maintain high coverage standards:
 
 ```bash
 # Generate coverage report
-make test
+make tests
 
 # Detailed coverage report
 pytest --cov --cov-report=html --cov-report=term
@@ -355,7 +355,7 @@ pytest tests/unit/ -x --tb=short # Stop on first failure
 
 # Complete validation before commit
 make check # Validate quality gates
-make test  # Validate runtime behavior
+make tests  # Validate runtime behavior
 
 # Performance testing
 pytest tests/integration/ --benchmark # Performance benchmarks

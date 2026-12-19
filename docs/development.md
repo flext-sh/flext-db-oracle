@@ -44,13 +44,13 @@ make setup
 
 ```bash
 # Lint check
-ai-hub run -- make lint
+ai-hub run -- make lints
 
-# Type check
-make type-check
+# Type check (Pyrefly runs inside make lints)
+ai-hub run -- make lints
 
 # Run tests
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # All checks
 ai-hub run -- make check
@@ -131,16 +131,15 @@ ai-hub run -- make check
 # Unit tests (no external dependencies)
 pytest tests/unit/ -v
 
-# Integration tests (requires Oracle container)
-make oracle-start
-pytest tests/integration/ -v
-make oracle-stop
+# Integration tests: the shared_oracle_container fixture starts
+# container flext-oracle-db-test through FlextTestsDocker
+make tests TESTS=tests/integration
 
 # End-to-end tests
 pytest tests/e2e/ -v
 
 # All tests with coverage
-ai-hub run -- make test # 100% coverage required
+ai-hub run -- make tests # 100% coverage required
 ```
 
 ### Test Infrastructure
@@ -168,7 +167,7 @@ ai-hub run -- make test # 100% coverage required
 make setup
 
 # Run full test suite
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # Run with coverage report
 make coverage-html
@@ -178,17 +177,9 @@ open htmlcov/index.html
 #### Oracle Integration Testing
 
 ```bash
-# Start Oracle container
-make oracle-start
-
-# Test connectivity
-make oracle-connect
-
-# Run integration tests
-pytest tests/integration/ -v
-
-# Clean up
-make oracle-stop
+# The shared_oracle_container fixture (tests/conftest.py) starts container
+# flext-oracle-db-test via FlextTestsDocker and skips if TCP is not ready
+make tests TESTS=tests/integration
 ```
 
 ## Lessons Learned & Best Practices
@@ -338,16 +329,15 @@ make setup # Ensure environment is ready
 
 # Quality checks (MANDATORY before commit)
 ai-hub run -- make check # Lint + type check (quick)
-ai-hub run -- make test  # Full test suite (100% coverage required)
+ai-hub run -- make tests  # Full test suite (100% coverage required)
 
-# Oracle testing (when database changes made)
-make oracle-start      # Start Oracle container
-make oracle-operations # Test database operations
-make oracle-stop       # Clean up
+# Oracle testing (when database changes made); the shared_oracle_container
+# fixture starts container flext-oracle-db-test
+make tests TESTS=tests/integration
 
 # Commit with clean quality gates
 ai-hub run -- make check # Validate lint and type gates
-ai-hub run -- make test  # Validate runtime behavior
+ai-hub run -- make tests  # Validate runtime behavior
 ai-hub run -- git commit -m "feat: description of changes"
 ```
 
@@ -385,8 +375,8 @@ PYTHONPATH=src python -c "from flext_db_oracle import FlextDbOracleApi"
 #### Type Checking Issues
 
 ```bash
-# Run type check to identify issues
-make type-check
+# Run Pyrefly through lints to identify issues
+ai-hub run -- make lints
 
 # Focus on specific modules
 PYTHONPATH=src pyrefly check src/flext_db_oracle/api.py
@@ -396,17 +386,17 @@ PYTHONPATH=src pyrefly check src/flext_db_oracle/api.py
 
 ```bash
 # Run the canonical test suite
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # Revalidate after repairing failures
-ai-hub run -- make test
+ai-hub run -- make tests
 ```
 
 #### Oracle Connection Issues
 
 ```bash
-# Test Oracle connectivity
-make oracle-connect
+# Test Oracle connectivity (the fixture starts the container)
+make tests TESTS=tests/integration
 
 # Check configuration
 PYTHONPATH=src python -c "
@@ -496,7 +486,7 @@ PYTHONPATH=src python -c "from flext_db_oracle import FlextDbOracleConstants; pr
 
 ```bash
 # Run the canonical test suite
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # Debug import issues
 PYTHONPATH=src python -c "import tests.unit.test_api" 2>&1
