@@ -261,9 +261,9 @@ Integration tests use isolated test schemas to avoid conflicts:
 
 ```bash
 # Complete test environment setup
-make test-integration-setup   # Start Oracle XE and configure schemas
-make test-integration         # Run integration tests
-make test-integration-cleanup # Stop Oracle and cleanup resources
+make oracle-start                  # Start Oracle XE and configure schemas
+make tests TESTS=tests/integration # Run integration tests
+make oracle-stop                   # Stop Oracle and cleanup resources
 ```
 
 ### **Continuous Integration**

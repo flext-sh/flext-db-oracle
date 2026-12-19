@@ -281,7 +281,7 @@ edge-case coverage
   run: |
     make setup
     make oracle-start
-    make test
+    make tests
     make oracle-stop
 ```
 

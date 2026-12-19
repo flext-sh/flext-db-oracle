@@ -44,13 +44,13 @@ make setup
 
 ```bash
 # Lint check
-ai-hub run -- make lint
+ai-hub run -- make lints
 
-# Type check
-make type-check
+# Type check (Pyrefly runs inside make lints)
+ai-hub run -- make lints
 
 # Run tests
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # All checks
 ai-hub run -- make check
@@ -140,7 +140,7 @@ make oracle-stop
 pytest tests/e2e/ -v
 
 # All tests with coverage
-ai-hub run -- make test # 100% coverage required
+ai-hub run -- make tests # 100% coverage required
 ```
 
 ### Test Infrastructure
@@ -168,7 +168,7 @@ ai-hub run -- make test # 100% coverage required
 make setup
 
 # Run full test suite
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # Run with coverage report
 make coverage-html
@@ -338,7 +338,7 @@ make setup # Ensure environment is ready
 
 # Quality checks (MANDATORY before commit)
 ai-hub run -- make check # Lint + type check (quick)
-ai-hub run -- make test  # Full test suite (100% coverage required)
+ai-hub run -- make tests  # Full test suite (100% coverage required)
 
 # Oracle testing (when database changes made)
 make oracle-start      # Start Oracle container
@@ -347,7 +347,7 @@ make oracle-stop       # Clean up
 
 # Commit with clean quality gates
 ai-hub run -- make check # Validate lint and type gates
-ai-hub run -- make test  # Validate runtime behavior
+ai-hub run -- make tests  # Validate runtime behavior
 ai-hub run -- git commit -m "feat: description of changes"
 ```
 
@@ -385,8 +385,8 @@ PYTHONPATH=src python -c "from flext_db_oracle import FlextDbOracleApi"
 #### Type Checking Issues
 
 ```bash
-# Run type check to identify issues
-make type-check
+# Run Pyrefly through lints to identify issues
+ai-hub run -- make lints
 
 # Focus on specific modules
 PYTHONPATH=src pyrefly check src/flext_db_oracle/api.py
@@ -396,10 +396,10 @@ PYTHONPATH=src pyrefly check src/flext_db_oracle/api.py
 
 ```bash
 # Run the canonical test suite
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # Revalidate after repairing failures
-ai-hub run -- make test
+ai-hub run -- make tests
 ```
 
 #### Oracle Connection Issues
@@ -496,7 +496,7 @@ PYTHONPATH=src python -c "from flext_db_oracle import FlextDbOracleConstants; pr
 
 ```bash
 # Run the canonical test suite
-ai-hub run -- make test
+ai-hub run -- make tests
 
 # Debug import issues
 PYTHONPATH=src python -c "import tests.unit.test_api" 2>&1
