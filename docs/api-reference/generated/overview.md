@@ -18,14 +18,13 @@
   Development :: Libraries :: Python Modules, Typing :: Typed
 - Project class: `domain`
 - Keywords: `database`, `enterprise`, `flext`, `oracle`, `sql`, `typed`
-- Main facades: `FlextDbOracleApi`, `FlextDbOracleClient`, `FlextDbOracleConfig`,
-  `FlextDbOracleConstants`, `FlextDbOracleDispatcher`, `FlextDbOracleExceptions`,
-  `FlextDbOracleModels`, `FlextDbOracleModelsConfig` (+6 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `DbOracleSettings`, `FlextDbOracleApi`, `FlextDbOracleClient`,
-  `FlextDbOracleConfig`, `FlextDbOracleConstants`, `FlextDbOracleDispatcher`,
-  `FlextDbOracleExceptions`, `FlextDbOracleModels`, `FlextDbOracleModelsConfig`,
-  `FlextDbOracleProtocols` (+9 more)
+- Main facades: `FlextDbOracleVersion`, `FlextDbOracleConfig`, `FlextDbOracleSettings`,
+  `FlextDbOracleApi`, `FlextDbOracleServiceBase`, `FlextDbOracleClient`,
+  `FlextDbOracleModelsConfig`, `FlextDbOracleConstants` (+6 more)
+- Alias exports: `s`, `c`, `e`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `x`
+- Public symbol exports: `FlextDbOracleVersion`, `FlextDbOracleConfig`, `config`,
+  `DbOracleSettings`, `FlextDbOracleSettings`, `settings`, `FlextDbOracleApi`,
+  `db_oracle`, `FlextDbOracleServiceBase`, `main` (+9 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `12`
 
