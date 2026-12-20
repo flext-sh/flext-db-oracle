@@ -27,9 +27,9 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextDbOracleApi`, `FlextDbOracleClient`, `FlextDbOracleConfig`,
-  `FlextDbOracleConstants`, `FlextDbOracleDispatcher`, `FlextDbOracleExceptions` (+8
-  more)
+- Primary facades: `FlextDbOracleVersion`, `FlextDbOracleConfig`,
+  `FlextDbOracleSettings`, `FlextDbOracleApi`, `FlextDbOracleServiceBase`,
+  `FlextDbOracleClient` (+8 more)
 - Generated module pages: `12`
 
 Back to [project docs](../index.md).

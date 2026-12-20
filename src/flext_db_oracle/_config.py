@@ -10,7 +10,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated
+from typing import Annotated
 
 from flext_cli import FlextCliConfig
 from pydantic import Field
@@ -35,8 +35,8 @@ class FlextDbOracleConfig(FlextCliConfig):
     ] = FlextDbOracleModelsConfig.ConfigNamespace()
 
 
-if TYPE_CHECKING:
-    config: FlextDbOracleConfig
+config: FlextDbOracleConfig
+"""The process-wide frozen config singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextDbOracleConfig:

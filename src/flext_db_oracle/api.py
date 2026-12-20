@@ -10,8 +10,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from flext_db_oracle import FlextDbOracleSettings
 from flext_db_oracle.services import (
     FlextDbOracleApiRuntime,
@@ -38,8 +36,8 @@ class FlextDbOracleApi(FlextDbOracleApiRuntime):
         FlextDbOracleApiRuntimeLifecycle.__init__(self, resolved, context_name)
 
 
-if TYPE_CHECKING:
-    db_oracle: FlextDbOracleApi
+db_oracle: FlextDbOracleApi
+"""The process-wide db_oracle facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextDbOracleApi:
