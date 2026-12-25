@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Protocol, Self, runtime_checkable
 from flext_cli import FlextCliProtocols
 
 if TYPE_CHECKING:
-    from flext_core import FlextProtocols
+    from flext_cli import p
 
     from flext_db_oracle import t
     from flext_db_oracle._protocols import FlextDbOracleProtocolsConnectionModels
@@ -25,7 +25,7 @@ class FlextDbOracleProtocolsConnection:
     class Connection(Protocol):
         """Protocol for Oracle database connection operations."""
 
-        def connect(self) -> FlextProtocols.Result[Self]:
+        def connect(self) -> p.Result[Self]:
             """Establish Oracle database connection.
 
             Returns:
@@ -34,7 +34,7 @@ class FlextDbOracleProtocolsConnection:
             """
             ...
 
-        def disconnect(self) -> FlextProtocols.Result[bool]:
+        def disconnect(self) -> p.Result[bool]:
             """Close Oracle database connection.
 
             Returns:
@@ -60,7 +60,7 @@ class FlextDbOracleProtocolsConnection:
         must satisfy this protocol.
         """
 
-        def fetch_connection(self) -> FlextProtocols.Result[t.JsonValue]:
+        def fetch_connection(self) -> p.Result[t.JsonValue]:
             """Get current Oracle connection t.JsonValue.
 
             Returns:
@@ -69,15 +69,15 @@ class FlextDbOracleProtocolsConnection:
             """
             ...
 
-        def initialize(self) -> FlextProtocols.Result[bool]:
+        def initialize(self) -> p.Result[bool]:
             """Initialize the plugin."""
             ...
 
-        def shutdown(self) -> FlextProtocols.Result[bool]:
+        def shutdown(self) -> p.Result[bool]:
             """Shutdown the plugin."""
             ...
 
-        def test_connection(self) -> FlextProtocols.Result[bool]:
+        def test_connection(self) -> p.Result[bool]:
             """Test Oracle database connectivity.
 
             Returns:
@@ -93,7 +93,7 @@ class FlextDbOracleProtocolsConnection:
         def fetch_plugin(
             self,
             name: str,
-        ) -> FlextProtocols.Result[t.JsonPayload | t.FlatContainer]:
+        ) -> p.Result[t.JsonPayload | t.FlatContainer]:
             """Get Oracle database plugin by name.
 
             Args:
@@ -105,7 +105,7 @@ class FlextDbOracleProtocolsConnection:
             """
             ...
 
-        def list_plugins(self) -> FlextProtocols.Result[Sequence[str]]:
+        def list_plugins(self) -> p.Result[Sequence[str]]:
             """List registered Oracle database plugins.
 
             Returns:
@@ -118,7 +118,7 @@ class FlextDbOracleProtocolsConnection:
             self,
             name: str,
             plugin: t.JsonPayload | t.FlatContainer,
-        ) -> FlextProtocols.Result[bool]:
+        ) -> p.Result[bool]:
             """Register Oracle database plugin.
 
             Args:
@@ -131,7 +131,7 @@ class FlextDbOracleProtocolsConnection:
             """
             ...
 
-        def unregister_plugin(self, name: str) -> FlextProtocols.Result[bool]:
+        def unregister_plugin(self, name: str) -> p.Result[bool]:
             """Unregister Oracle database plugin.
 
             Args:
@@ -149,7 +149,7 @@ class FlextDbOracleProtocolsConnection:
 
         def fetch_connection_status(
             self,
-        ) -> FlextProtocols.Result[
+        ) -> p.Result[
             FlextDbOracleProtocolsConnectionModels.ConnectionStatus
         ]:
             """Get Oracle connection status information.
@@ -162,7 +162,9 @@ class FlextDbOracleProtocolsConnection:
 
         def health_check(
             self,
-        ) -> FlextProtocols.Result[FlextDbOracleProtocolsConnectionModels.HealthStatus]:
+        ) -> p.Result[
+            FlextDbOracleProtocolsConnectionModels.HealthStatus
+        ]:
             """Perform Oracle database health check.
 
             Returns:
