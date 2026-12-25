@@ -166,6 +166,12 @@ class TestsFlextDbOracleDriverSession:
                 {"dsn": "other_alias"},
             )
 
+    @classmethod
+    def test_build_engine_keeps_row_values_out_of_errors(cls) -> None:
+        """A failed statement names its error and never the values of the row."""
+        engine = u.DbOracle.build_engine(cls._settings({}))
+        tm.that(engine.hide_parameters, eq=True)
+
     @staticmethod
     def test_build_engine_requires_password() -> None:
         """Settings without a password cannot build an engine."""

@@ -275,6 +275,7 @@ class FlextDbOracleUtilitiesDbOracle:
             pool_pre_ping=True,
             pool_recycle=options.pool_recycle,
             echo=False,
+            hide_parameters=True,
             connect_args=driver_args,
             **pool,
         )
