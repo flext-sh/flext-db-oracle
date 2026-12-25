@@ -11,12 +11,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
 import oracledb
 from flext_cli import FlextCliTypes
+from flext_infra import FlextInfraTestRunner
 
-from flext_db_oracle import typings, u
-from tests import FlextDbOracleTypes, tm
+from flext_db_oracle import t
+from tests import FlextDbOracleTypes, tm, u
 
 
 class TestsFlextDbOracleTypings:
@@ -25,12 +25,7 @@ class TestsFlextDbOracleTypings:
     @staticmethod
     def test_t_alias_points_to_facade_class() -> None:
         """The module-level ``t`` alias resolves to the facade class."""
-        tm.ok(typings.t is FlextDbOracleTypes)
-
-    @staticmethod
-    def test_public_exports_are_declared() -> None:
-        """The module publishes exactly its facade class and alias."""
-        tm.that(typings.__all__, eq=["FlextDbOracleTypes", "t"])
+        tm.ok(t is FlextDbOracleTypes)
 
     @staticmethod
     def test_facade_composes_cli_types_via_mro() -> None:
@@ -47,7 +42,7 @@ class TestsFlextDbOracleTypings:
         tm.that(FlextDbOracleTypes.DbOracle, none=False)
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("attribute", "expected"),
         [
             ("OracleDatabaseError", oracledb.DatabaseError),

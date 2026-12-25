@@ -18,12 +18,12 @@ import time
 from collections.abc import Mapping
 from pathlib import Path
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
 from tests import FlextDbOracleApi, FlextDbOracleSettings, c, m, p, tm, u
 
 
-@flext_infra.FlextInfraTestRunner.nodes.fixture
+@FlextInfraTestRunner.nodes.fixture
 def offline_oracle_settings() -> FlextDbOracleSettings:
     """Return a well-formed offline Oracle settings value."""
     return FlextDbOracleSettings.model_validate({
@@ -37,7 +37,7 @@ def offline_oracle_settings() -> FlextDbOracleSettings:
     })
 
 
-@flext_infra.FlextInfraTestRunner.nodes.mark.integration
+@FlextInfraTestRunner.nodes.mark.integration
 class TestsFlextDbOracleOracle:
     """Behavioral contract of the Oracle settings and API public surface."""
 
@@ -199,7 +199,7 @@ class TestsFlextDbOracleOracle:
 
         connected_api.disconnect()
 
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "invalid_sql",
         ["INVALID SQL STATEMENT", "SELECT * FROM NONEXISTENT_TABLE_12345"],
     )
@@ -271,7 +271,7 @@ class TestsFlextDbOracleOracle:
             eq=c.ParserBooleanToken.ZERO,
         )
 
-    @flext_infra.FlextInfraTestRunner.nodes.mark.usefixtures("oracle_test_database")
+    @FlextInfraTestRunner.nodes.mark.usefixtures("oracle_test_database")
     def test_committed_row_is_visible_after_commit(
         self,
         connected_oracle_api: FlextDbOracleApi,

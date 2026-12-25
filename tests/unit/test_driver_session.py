@@ -22,8 +22,7 @@ from sqlalchemy import Connection, Engine, event
 from sqlalchemy.engine.interfaces import Dialect
 from sqlalchemy.pool import ConnectionPoolEntry, QueuePool
 
-from flext_db_oracle import FlextDbOracleSettings
-from tests import c, m, t, tm, u
+from tests import FlextDbOracleSettings, c, m, t, tm, u
 
 
 @pytest.mark.unit

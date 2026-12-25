@@ -12,7 +12,7 @@ from typing import ClassVar
 
 from flext_tests import FlextTestsConstants
 
-from flext_db_oracle import FlextDbOracleConstants
+from tests import FlextDbOracleConstants
 
 
 class TestsFlextDbOracleConstants(FlextTestsConstants, FlextDbOracleConstants):

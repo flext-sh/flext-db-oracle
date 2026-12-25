@@ -10,8 +10,7 @@ from collections.abc import Callable, Mapping, Sequence
 
 from flext_tests import FlextTestsTypes
 
-from flext_db_oracle import FlextDbOracleTypes
-from tests import m, p
+from tests import FlextDbOracleTypes, m, p
 
 
 class TestsFlextDbOracleTypes(FlextTestsTypes, FlextDbOracleTypes):

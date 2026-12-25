@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 if TYPE_CHECKING:
     from flext_cli import p
-    from flext_core._protocols import FlextProtocolsResult
+    from flext_core import FlextProtocols
 
     from flext_db_oracle import t
     from flext_db_oracle._protocols import (
@@ -31,7 +31,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             sql: str,
             params_list: Sequence[t.JsonMapping],
-        ) -> FlextProtocolsResult.Result[int]:
+        ) -> FlextProtocols.Result[int]:
             """Execute Oracle SQL statement with multiple parameter sets.
 
             Args:
@@ -50,7 +50,7 @@ class FlextDbOracleProtocolsQuery:
             params: p.ConfigMap | None = None,
             *,
             model: type[T],
-        ) -> FlextProtocolsResult.Result[Sequence[T]]:
+        ) -> FlextProtocols.Result[Sequence[T]]:
             """Execute Oracle SQL query and validate each native row.
 
             Args:
@@ -68,7 +68,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             sql: str,
             params: p.ConfigMap | None = None,
-        ) -> FlextProtocolsResult.Result[Sequence[p.Dict]]:
+        ) -> FlextProtocols.Result[Sequence[p.Dict]]:
             """Execute Oracle SQL query.
 
             Args:
@@ -85,7 +85,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             sql: str,
             params: p.ConfigMap | None = None,
-        ) -> FlextProtocolsResult.Result[int]:
+        ) -> FlextProtocols.Result[int]:
             """Execute Oracle SQL statement.
 
             Args:
@@ -102,7 +102,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             sql: str,
             params: p.ConfigMap | None = None,
-        ) -> FlextProtocolsResult.Result[p.Dict | None]:
+        ) -> FlextProtocols.Result[p.Dict | None]:
             """Fetch single result from Oracle query.
 
             Args:
@@ -123,9 +123,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             table: str,
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[
-            Sequence[FlextDbOracleProtocolsSchemaModels.Column]
-        ]:
+        ) -> FlextProtocols.Result[Sequence[FlextDbOracleProtocolsSchemaModels.Column]]:
             """Get column information for Oracle table.
 
             Args:
@@ -142,7 +140,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             table: str,
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[Sequence[str]]:
+        ) -> FlextProtocols.Result[Sequence[str]]:
             """Get primary key columns for Oracle table.
 
             Args:
@@ -155,7 +153,7 @@ class FlextDbOracleProtocolsQuery:
             """
             ...
 
-        def fetch_schemas(self) -> FlextProtocolsResult.Result[Sequence[str]]:
+        def fetch_schemas(self) -> FlextProtocols.Result[Sequence[str]]:
             """Get list of Oracle schemas.
 
             Returns:
@@ -168,9 +166,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             table: str,
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[
-            FlextDbOracleProtocolsSchemaModels.TableMetadata
-        ]:
+        ) -> FlextProtocols.Result[FlextDbOracleProtocolsSchemaModels.TableMetadata]:
             """Get Oracle table metadata.
 
             Args:
@@ -186,7 +182,7 @@ class FlextDbOracleProtocolsQuery:
         def fetch_tables(
             self,
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[Sequence[str]]:
+        ) -> FlextProtocols.Result[Sequence[str]]:
             """Get list of tables in Oracle schema.
 
             Args:
@@ -207,7 +203,7 @@ class FlextDbOracleProtocolsQuery:
             table_name: str,
             where_columns: Sequence[str],
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[str]:
+        ) -> FlextProtocols.Result[str]:
             """Build Oracle DELETE statement.
 
             Args:
@@ -227,7 +223,7 @@ class FlextDbOracleProtocolsQuery:
             columns: Sequence[str],
             schema: str | None = None,
             returning_columns: Sequence[str] | None = None,
-        ) -> FlextProtocolsResult.Result[str]:
+        ) -> FlextProtocols.Result[str]:
             """Build Oracle INSERT statement.
 
             Args:
@@ -248,7 +244,7 @@ class FlextDbOracleProtocolsQuery:
             columns: Sequence[str] | None = None,
             conditions: p.ConfigMap | t.JsonMapping | None = None,
             schema_name: str | None = None,
-        ) -> FlextProtocolsResult.Result[str]:
+        ) -> FlextProtocols.Result[str]:
             """Build Oracle SELECT statement.
 
             Args:
@@ -269,7 +265,7 @@ class FlextDbOracleProtocolsQuery:
             set_columns: Sequence[str],
             where_columns: Sequence[str],
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[str]:
+        ) -> FlextProtocols.Result[str]:
             """Build Oracle UPDATE statement.
 
             Args:
@@ -295,7 +291,7 @@ class FlextDbOracleProtocolsQuery:
             index_name: str | None = None,
             *,
             unique: bool = False,
-        ) -> FlextProtocolsResult.Result[str]:
+        ) -> FlextProtocols.Result[str]:
             """Build Oracle CREATE INDEX statement.
 
             Args:
@@ -315,7 +311,7 @@ class FlextDbOracleProtocolsQuery:
             table: str,
             columns: Sequence[FlextDbOracleProtocolsSchemaModels.Column],
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[str]:
+        ) -> FlextProtocols.Result[str]:
             """Generate Oracle CREATE TABLE DDL.
 
             Args:
@@ -333,7 +329,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             table: str,
             schema: str | None = None,
-        ) -> FlextProtocolsResult.Result[str]:
+        ) -> FlextProtocols.Result[str]:
             """Generate Oracle DROP TABLE DDL.
 
             Args:
@@ -352,9 +348,7 @@ class FlextDbOracleProtocolsQuery:
 
         def fetch_metrics(
             self,
-        ) -> FlextProtocolsResult.Result[
-            FlextDbOracleProtocolsConnectionModels.HealthStatus
-        ]:
+        ) -> FlextProtocols.Result[FlextDbOracleProtocolsConnectionModels.HealthStatus]:
             """Get collected Oracle metrics.
 
             Returns:
@@ -368,7 +362,7 @@ class FlextDbOracleProtocolsQuery:
             name: str,
             value: float,
             tags: Mapping[str, str] | None = None,
-        ) -> FlextProtocolsResult.Result[bool]:
+        ) -> FlextProtocols.Result[bool]:
             """Record Oracle database metric.
 
             Args:
@@ -388,7 +382,7 @@ class FlextDbOracleProtocolsQuery:
             duration: float,
             *,
             success: bool,
-        ) -> FlextProtocolsResult.Result[bool]:
+        ) -> FlextProtocols.Result[bool]:
             """Track Oracle operation performance.
 
             Args:

@@ -14,11 +14,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-import flext_infra
 from flext_core import FlextExceptions
+from flext_infra import FlextInfraTestRunner
 
-from flext_db_oracle import FlextDbOracleExceptions
-from tests import e, tm
+from tests import FlextDbOracleExceptions, e, tm
 
 
 class TestsFlextDbOracleOracleExceptions:
@@ -30,7 +29,7 @@ class TestsFlextDbOracleOracleExceptions:
         tm.ok(e is FlextDbOracleExceptions)
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "factory",
         [
             lambda: FlextDbOracleExceptions.Error("boom"),
@@ -50,7 +49,7 @@ class TestsFlextDbOracleOracleExceptions:
         tm.that(str(exc), has="boom")
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("factory", "expected_base"),
         [
             (lambda: FlextDbOracleExceptions.Error("m"), FlextExceptions.BaseError),
@@ -126,10 +125,10 @@ class TestsFlextDbOracleOracleExceptions:
         )
 
         tm.that(exc.query_id, eq="q-42")
-        tm.that(exc.elapsed_time, eq=flext_infra.FlextInfraTestRunner.nodes.approx(1.5))
+        tm.that(exc.elapsed_time, eq=FlextInfraTestRunner.nodes.approx(1.5))
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "factory",
         [
             lambda: FlextDbOracleExceptions.Error("m"),
@@ -171,7 +170,7 @@ class TestsFlextDbOracleOracleExceptions:
         def _raise() -> None:
             raise exc
 
-        with flext_infra.FlextInfraTestRunner.nodes.raises(
+        with FlextInfraTestRunner.nodes.raises(
             FlextExceptions.FlextConnectionError
         ) as caught:
             _raise()
@@ -195,9 +194,7 @@ class TestsFlextDbOracleOracleExceptions:
                 )
                 raise wrapped from driver_error
 
-        with flext_infra.FlextInfraTestRunner.nodes.raises(
-            FlextDbOracleExceptions.Error
-        ) as caught:
+        with FlextInfraTestRunner.nodes.raises(FlextDbOracleExceptions.Error) as caught:
             _translate()
 
         tm.ok(caught.value.__cause__ is root)
