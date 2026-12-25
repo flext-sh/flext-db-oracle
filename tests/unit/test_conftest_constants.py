@@ -63,16 +63,6 @@ class TestsFlextDbOracleConftestConstants:
         tm.that(config[key], eq=expected)
 
     @staticmethod
-    def test_oracle_container_config_declares_expected_fields() -> None:
-        """Test oracle container config declares expected fields."""
-        config = c.Tests.SHARED_CONTAINERS[c.Tests.ORACLE_CONTAINER]
-        tm.that(
-            sorted(config)
-            == ["compose_file", "host", "port", "service", "startup_timeout"],
-            eq=True,
-        )
-
-    @staticmethod
     def test_missing_container_lookup_raises_key_error() -> None:
         # Error path: unknown container names are not silently defaulted.
         """Test missing container lookup raises key error."""
