@@ -28,7 +28,8 @@ from sqlalchemy import (
 from sqlalchemy.exc import DatabaseError as SADatabaseError
 from sqlalchemy.orm import aliased as _sqlalchemy_aliased
 
-from flext_db_oracle import _utilities, c, m, p, r, t
+from flext_db_oracle import c, m, p, r, t
+from flext_db_oracle._utilities import FlextDbOracleDriver
 
 if TYPE_CHECKING:
     import contextlib
@@ -52,14 +53,14 @@ class FlextDbOracleUtilitiesDbOracle:
     """
 
     @staticmethod
-    def driver() -> type[_utilities.FlextDbOracleDriver]:
+    def driver() -> type[FlextDbOracleDriver]:
         """Resolve the Oracle SDK on first database operation.
 
         Returns:
             Native driver bindings and exception groups.
 
         """
-        return _utilities.FlextDbOracleDriver
+        return FlextDbOracleDriver
 
     # Driver connections currently checked out of any engine built here: the
     # set a signal handler cancels so a killed process leaves no server call.
@@ -275,6 +276,7 @@ class FlextDbOracleUtilitiesDbOracle:
             pool_pre_ping=True,
             pool_recycle=options.pool_recycle,
             echo=False,
+            hide_parameters=True,
             connect_args=driver_args,
             **pool,
         )

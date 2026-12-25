@@ -22,8 +22,7 @@ from sqlalchemy import Connection, Engine, event
 from sqlalchemy.engine.interfaces import Dialect
 from sqlalchemy.pool import ConnectionPoolEntry, QueuePool
 
-from flext_db_oracle import FlextDbOracleSettings
-from tests import c, m, t, tm, u
+from tests import FlextDbOracleSettings, c, m, t, tm, u
 
 
 @pytest.mark.unit
@@ -165,6 +164,12 @@ class TestsFlextDbOracleDriverSession:
                 cls._settings({"dsn": cls._DESCRIPTOR}),
                 {"dsn": "other_alias"},
             )
+
+    @classmethod
+    def test_build_engine_keeps_row_values_out_of_errors(cls) -> None:
+        """A failed statement names its error and never the values of the row."""
+        engine = u.DbOracle.build_engine(cls._settings({}))
+        tm.that(engine.hide_parameters, eq=True)
 
     @staticmethod
     def test_build_engine_requires_password() -> None:

@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from flext_cli import FlextCliUtilities
 
-from flext_db_oracle._utilities import FlextDbOracleUtilitiesDbOracle
+from flext_db_oracle._utilities import (
+    FlextDbOracleDriver,
+    FlextDbOracleUtilitiesDbOracle,
+)
 
 
 class FlextDbOracleUtilities(FlextCliUtilities):
@@ -24,6 +27,7 @@ class FlextDbOracleUtilities(FlextCliUtilities):
 
     class DbOracle(
         FlextDbOracleUtilitiesDbOracle,
+        FlextDbOracleDriver,
     ):
         """Oracle-specific utility namespace."""
 

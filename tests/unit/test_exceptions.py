@@ -6,10 +6,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-from flext_db_oracle import FlextDbOracleExceptions
-from tests import e, tm
+from tests import FlextDbOracleExceptions, e, tm
 
 
 class TestsFlextDbOracleExceptions:
@@ -31,9 +30,7 @@ class TestsFlextDbOracleExceptions:
 
         """
         message = "explode now"
-        with flext_infra.FlextInfraTestRunner.nodes.raises(
-            e.BaseError, match="explode"
-        ):
+        with FlextInfraTestRunner.nodes.raises(e.BaseError, match="explode"):
             raise FlextDbOracleExceptions.Error(message)
 
     @staticmethod
@@ -91,12 +88,10 @@ class TestsFlextDbOracleExceptions:
         )
 
         tm.that(error.query_id, eq="q-42")
-        tm.that(
-            error.elapsed_time, eq=flext_infra.FlextInfraTestRunner.nodes.approx(12.5)
-        )
+        tm.that(error.elapsed_time, eq=FlextInfraTestRunner.nodes.approx(12.5))
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("factory", "base"),
         [
             (FlextDbOracleExceptions.Error, e.BaseError),
@@ -119,7 +114,7 @@ class TestsFlextDbOracleExceptions:
         tm.that(FlextDbOracleExceptions.__mro__, has=e)
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "factory",
         [
             FlextDbOracleExceptions.Error,
@@ -133,7 +128,7 @@ class TestsFlextDbOracleExceptions:
     ) -> None:
         """Each Oracle error can be raised and caught as a builtin Exception."""
         message = "raised message"
-        with flext_infra.FlextInfraTestRunner.nodes.raises(
+        with FlextInfraTestRunner.nodes.raises(
             Exception, match="raised message"
         ) as exc_info:
             raise factory(message)

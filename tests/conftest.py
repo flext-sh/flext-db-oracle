@@ -115,10 +115,7 @@ def docker_control() -> FlextTestsDocker:
         The resulting ``tk``.
 
     """
-    return tk.shared(
-        _ORACLE_CONTAINER_NAME,
-        repository_root=Path(__file__).resolve().parents[2],
-    )
+    return tk.shared(_ORACLE_CONTAINER_NAME)
 
 
 @pytest.fixture(scope="session")
@@ -142,8 +139,7 @@ def shared_oracle_container(docker_control: FlextTestsDocker) -> str:
             update={"startup_timeout": probe_budget},
         )
     ensure_result = docker_control.execute()
-    if ensure_result.failure:
-        pytest.fail("Oracle container setup failed after readiness")
+    _ = tm.ok(ensure_result)
     resolved_port = u.Tests.resolve_oracle_test_port(docker_control, container_name)
     os.environ["TEST_ORACLE_PORT"] = str(resolved_port)
     host = target.host if target is not None else c.LOCALHOST
@@ -362,8 +358,7 @@ def connected_oracle_api(oracle_api: FlextDbOracleApi) -> Generator[FlextDbOracl
 
     """
     connect_result = oracle_api.connect()
-    if connect_result.failure:
-        pytest.fail("Oracle API login failed after readiness")
+    _ = tm.ok(connect_result)
     connected_api = connect_result.value
     with u.Tests.FileLock(
         Path.home() / ".flext" / f"{_ORACLE_CONTAINER_NAME}.seed.lock",

@@ -14,12 +14,12 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
 from tests import FlextDbOracleSettings, c, t, tm, u
 
 
-@flext_infra.FlextInfraTestRunner.nodes.mark.unit
+@FlextInfraTestRunner.nodes.mark.unit
 class TestsFlextDbOracleUtilitiesUnit:
     """Behavioral contract for u.DbOracle Oracle helper utilities."""
 
@@ -171,7 +171,7 @@ class TestsFlextDbOracleUtilitiesUnit:
         )
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("raw", "expected"),
         [("", ""), ("   \n\t  ", "")],
         ids=["empty", "whitespace-only"],
@@ -188,7 +188,7 @@ class TestsFlextDbOracleUtilitiesUnit:
     # ------------------------------------------------------------------ #
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("identifier", "expected"),
         [("users", "users"), ("userTable", "userTable"), ("user_table", "user_table")],
     )
@@ -200,7 +200,7 @@ class TestsFlextDbOracleUtilitiesUnit:
         tm.that(tm.ok(u.DbOracle.escape_oracle_identifier(identifier)), eq=expected)
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("identifier", "error_substring"),
         [
             ("user's", "Invalid Oracle identifier"),
@@ -243,7 +243,7 @@ class TestsFlextDbOracleUtilitiesUnit:
         tm.ok(tm.ok(u.DbOracle.validate_identifier("VALID_TABLE")))
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("identifier", "error_substring"),
         [
             ("", "Empty"),
@@ -263,7 +263,7 @@ class TestsFlextDbOracleUtilitiesUnit:
     # format_query_result                                                #
     # ------------------------------------------------------------------ #
 
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "data",
         [
             [{"id": 1, "name": "John", "active": True}],
@@ -301,7 +301,7 @@ class TestsFlextDbOracleUtilitiesUnit:
         data: list[t.JsonValue] = [{"id": 1, "name": "John"}]
         formatted: str = tm.ok(u.DbOracle.format_query_result(data, "table"))
         tm.that(formatted, eq=str(data))
-        with flext_infra.FlextInfraTestRunner.nodes.raises(
+        with FlextInfraTestRunner.nodes.raises(
             c.PydanticSerializationError, match="range"
         ):
             u.normalize_to_json_value(range(3))
@@ -313,7 +313,7 @@ class TestsFlextDbOracleUtilitiesUnit:
         tm.that(tm.ok(u.DbOracle.format_query_result(data)), eq=str(data))
 
 
-@flext_infra.FlextInfraTestRunner.nodes.mark.unit
+@FlextInfraTestRunner.nodes.mark.unit
 class TestsFlextDbOracleUtilitiesEnvironmentAndSql:
     """Environment loading and composed offline Oracle SQL contracts."""
 

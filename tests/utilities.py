@@ -13,8 +13,7 @@ from collections.abc import Mapping
 
 from flext_tests import FlextTestsDocker, FlextTestsUtilities
 
-from flext_db_oracle import FlextDbOracleUtilities
-from tests import c, p, t
+from tests import FlextDbOracleUtilities, c, p, t
 
 
 class TestsFlextDbOracleUtilities(FlextTestsUtilities, FlextDbOracleUtilities):

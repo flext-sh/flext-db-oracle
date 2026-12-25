@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsProtocols
 
-from flext_db_oracle import FlextDbOracleProtocols
+from tests import FlextDbOracleProtocols
 
 
 class TestsFlextDbOracleProtocols(FlextTestsProtocols, FlextDbOracleProtocols):

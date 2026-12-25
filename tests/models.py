@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsModels
 
-from flext_db_oracle import FlextDbOracleModels
+from tests import FlextDbOracleModels
 
 
 class TestsFlextDbOracleModels(FlextTestsModels, FlextDbOracleModels):
