@@ -149,9 +149,7 @@ class FlextDbOracleProtocolsConnection:
 
         def fetch_connection_status(
             self,
-        ) -> p.Result[
-            FlextDbOracleProtocolsConnectionModels.ConnectionStatus
-        ]:
+        ) -> p.Result[FlextDbOracleProtocolsConnectionModels.ConnectionStatus]:
             """Get Oracle connection status information.
 
             Returns:
@@ -162,9 +160,7 @@ class FlextDbOracleProtocolsConnection:
 
         def health_check(
             self,
-        ) -> p.Result[
-            FlextDbOracleProtocolsConnectionModels.HealthStatus
-        ]:
+        ) -> p.Result[FlextDbOracleProtocolsConnectionModels.HealthStatus]:
             """Perform Oracle database health check.
 
             Returns:
