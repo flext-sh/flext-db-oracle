@@ -122,9 +122,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             table: str,
             schema: str | None = None,
-        ) -> p.Result[
-            Sequence[FlextDbOracleProtocolsSchemaModels.Column]
-        ]:
+        ) -> p.Result[Sequence[FlextDbOracleProtocolsSchemaModels.Column]]:
             """Get column information for Oracle table.
 
             Args:
@@ -167,9 +165,7 @@ class FlextDbOracleProtocolsQuery:
             self,
             table: str,
             schema: str | None = None,
-        ) -> p.Result[
-            FlextDbOracleProtocolsSchemaModels.TableMetadata
-        ]:
+        ) -> p.Result[FlextDbOracleProtocolsSchemaModels.TableMetadata]:
             """Get Oracle table metadata.
 
             Args:
@@ -351,9 +347,7 @@ class FlextDbOracleProtocolsQuery:
 
         def fetch_metrics(
             self,
-        ) -> p.Result[
-            FlextDbOracleProtocolsConnectionModels.HealthStatus
-        ]:
+        ) -> p.Result[FlextDbOracleProtocolsConnectionModels.HealthStatus]:
             """Get collected Oracle metrics.
 
             Returns:
